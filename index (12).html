@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripple Ready: CX Onboarding Program Concept</title>
+<meta name="description" content="An interactive onboarding program concept for new Implementation and Technical Account Management hires. Designed by Naya Roquemore.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5/700.css">
+<style>
+:root{
+  --plum:#6B2152; --plum-2:#8A3A6E; --berry:#2A0E22; --gold:#F3B33D; --gold-soft:#FCE9C2;
+  --paper:#F7F4F8; --card:#FFFFFF; --line:#E4DCE3; --grey:#6E6A73; --ink:#24131F;
+  --ok:#22704F; --ok-soft:#E1F2E9; --bad:#A4262C; --bad-soft:#FBE7E8;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --r-lg:22px; --r-md:12px; --r-sm:8px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0 0 .5em;color:var(--berry)}
+h1{font-size:clamp(2.3rem,5vw,3.9rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.2rem;font-weight:600}
+p{margin:0 0 1em;max-width:68ch}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+[tabindex="-1"]:focus{outline:none}
+[hidden]{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:12px 24px;background:var(--berry);color:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none}
+.brand svg{width:30px;height:30px}
+.meter{flex:1;max-width:420px;margin-left:auto}
+.meter-label{display:flex;justify-content:space-between;font-size:.85rem;opacity:.85}
+.meter-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:4px}
+.meter-bar span{display:block;height:100%;width:0;background:var(--gold);transition:width .5s ease}
+.top-snd{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 14px;font-weight:700;white-space:nowrap}
+.badge-count{display:flex;align-items:center;gap:6px;font-weight:700;white-space:nowrap}
+.badge-count i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--berry);font-style:normal}
+
+/* layout */
+.shell{display:grid;grid-template-columns:270px 1fr;min-height:calc(100vh - 58px)}
+.path{position:sticky;top:58px;align-self:start;height:calc(100vh - 58px);overflow:auto;padding:28px 18px;border-right:1px solid var(--line);background:#fff}
+.path h2{font-size:1rem;color:var(--grey);font-weight:600;margin:0 0 14px 10px}
+.path ol{list-style:none;margin:0;padding:0;position:relative}
+.path ol::before{content:"";position:absolute;left:25px;top:16px;bottom:16px;width:2px;background:var(--line)}
+.path li{position:relative}
+.path button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;padding:9px 10px;border-radius:10px;color:var(--ink)}
+.path button:hover{background:var(--paper)}
+.path button[aria-current="step"]{background:#F3E9F0;font-weight:700}
+.stop{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid var(--line);font-family:var(--display);font-weight:800;font-size:.9rem;color:var(--grey)}
+[aria-current="step"] .stop{border-color:var(--plum);color:var(--plum)}
+.done .stop{background:var(--plum);border-color:var(--plum);color:#fff}
+.path small{display:block;color:var(--grey);font-weight:400;font-size:.8rem}
+
+main{padding:40px clamp(18px,4vw,56px) 80px;max-width:1080px}
+section.mod{display:none}
+section.mod.active{display:block;animation:enter .45s ease}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lede{font-size:1.15rem;color:#4A3A46}
+.goal{display:flex;gap:10px;align-items:flex-start;background:#fff;border-left:5px solid var(--gold);padding:12px 16px;border-radius:0 var(--r-md) var(--r-md) 0;margin:0 0 28px;max-width:72ch}
+.goal b{color:var(--plum)}
+.block{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;margin:0 0 26px}
+.block > h3:first-child{margin-top:0}
+.hint{color:var(--grey);font-size:.95rem}
+.next{display:flex;justify-content:flex-end;gap:12px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--plum);background:var(--plum);color:#fff;font-weight:700;padding:11px 20px;border-radius:999px}
+.btn:hover{background:var(--berry);border-color:var(--berry)}
+.btn.ghost{background:#fff;color:var(--plum)}
+.btn.ghost:hover{background:#F3E9F0}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--berry)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;margin-bottom:30px}
+.hero p.lede{max-width:46ch}
+.cast{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:26px 0}
+.person{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px}
+.person svg{width:58px;height:58px;flex:none}
+.person b{display:block;font-family:var(--display);font-size:1.02rem;color:var(--berry)}
+.person span{font-size:.88rem;color:var(--grey);line-height:1.3;display:block}
+
+/* video player */
+.player{background:var(--berry);border-radius:var(--r-lg);overflow:hidden;color:#fff;box-shadow:0 18px 40px -20px rgba(42,14,34,.6)}
+.stage{position:relative;aspect-ratio:16/10;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:18px;padding:22px 26px;background:radial-gradient(circle at 15% 20%,#4A1A3C 0,var(--berry) 70%)}
+.stage .who svg{width:clamp(90px,14vw,140px);height:auto;transition:transform .4s ease}
+.stage .who.talk svg{animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.bubble{background:#fff;color:var(--ink);border-radius:18px;padding:14px 18px;font-size:1.05rem;position:relative;max-width:40ch}
+.bubble::before{content:"";position:absolute;left:-10px;top:24px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.bubble b{display:block;font-family:var(--display);color:var(--plum);margin-bottom:2px}
+.stage .visual{grid-column:1/-1}
+.stage.has-visual{grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;aspect-ratio:auto}
+.controls{display:flex;align-items:center;gap:14px;padding:12px 18px;background:#1E0A18}
+.controls button{white-space:nowrap;background:var(--gold);color:var(--berry);border:0;border-radius:999px;padding:7px 16px;font-weight:700}
+.controls .cc,.controls .snd{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.track{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.track span{display:block;height:100%;width:0;background:var(--gold)}
+.caption{margin:0;padding:10px 18px 14px;background:#1E0A18;color:#F5E8F0;font-size:.95rem;min-height:2.6em;max-width:none}
+.caption[hidden]{display:none}
+.time{font-variant-numeric:tabular-nums;font-size:.85rem;opacity:.8;min-width:72px;text-align:right}
+
+/* mock app inside video */
+.mock{background:#fff;color:var(--ink);border-radius:14px;padding:14px 16px;font-size:.88rem;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
+.mock-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700;color:var(--plum)}
+.mock-head .clock{background:var(--gold-soft);color:var(--berry);padding:2px 10px;border-radius:99px;font-variant-numeric:tabular-nums}
+.mock-row{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-radius:8px;border:1px solid transparent}
+.mock-row.on{border-color:var(--gold);background:#FFF8E9}
+.mock-row .ok{color:var(--ok);font-weight:700}
+.mock-row .wait{color:#B0A9B2}
+
+/* timeline map */
+.map{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin:10px 0 18px}
+.map::before{content:"";position:absolute;top:27px;left:12%;right:12%;height:4px;background:var(--line);border-radius:4px}
+.map button{position:relative;background:none;border:0;padding:0 6px;text-align:center;color:var(--ink)}
+.map .dot{display:grid;place-items:center;margin:0 auto 10px;width:56px;height:56px;border-radius:50%;background:#fff;border:3px solid var(--line);font-family:var(--display);font-weight:800;color:var(--plum);transition:transform .2s}
+.map button[aria-pressed="true"] .dot{background:var(--plum);border-color:var(--plum);color:#fff;transform:scale(1.08)}
+.map button.seen:not([aria-pressed="true"]) .dot{border-color:var(--plum)}
+.map b{display:block;font-family:var(--display)}
+.map small{color:var(--grey)}
+.stage-panel{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;background:#FBF8FB;border-radius:var(--r-md);padding:18px;border:1px solid var(--line)}
+.stage-panel h4{margin:0 0 4px;font-family:var(--display);color:var(--plum);font-size:1rem}
+.stage-panel p{margin:0;font-size:.95rem}
+
+/* quiz */
+.q{margin-top:6px}
+.q legend{font-weight:700;margin-bottom:10px;font-size:1.05rem}
+.q fieldset{border:0;padding:0;margin:0}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:var(--r-md);padding:12px 16px;margin-bottom:10px;color:var(--ink)}
+.opt:hover{border-color:var(--plum-2)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{border-radius:var(--r-md);padding:12px 16px;margin-top:8px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--ok-soft);color:#14462F}
+.fb.meh{background:var(--bad-soft);color:#6B1419}
+
+/* sort activity */
+.sorter{display:grid;grid-template-columns:1fr 1.3fr;gap:20px}
+.cards{display:flex;flex-direction:column;gap:10px;min-height:80px}
+.qcard{background:#fff;border:2px solid var(--line);border-radius:var(--r-md);padding:11px 14px;text-align:left;color:var(--ink);font-size:.95rem}
+.qcard[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.qcard.right{border-color:var(--ok);background:var(--ok-soft)}
+.qcard.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.buckets{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bucket{border:2px dashed #CDBFCB;border-radius:var(--r-md);padding:10px;min-height:120px;background:#FCFAFC}
+.bucket.over{border-color:var(--gold);background:#FFF8E9}
+.bucket > button.bhead{display:block;width:100%;background:var(--plum);color:#fff;border:0;border-radius:8px;padding:8px;font-family:var(--display);font-weight:600;margin-bottom:8px}
+.bucket .qcard{width:100%;margin-bottom:8px;font-size:.88rem}
+
+/* release radar */
+.release{background:linear-gradient(135deg,#fff 0,#FFF8E9 100%);border:1px solid #EED9A8;border-radius:var(--r-lg);padding:22px}
+.release .tag{display:inline-block;background:var(--gold);color:var(--berry);font-weight:700;font-size:.85rem;padding:3px 12px;border-radius:99px;margin-bottom:8px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.check{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:var(--r-md);padding:10px 12px}
+.check input{margin-top:5px;accent-color:var(--plum);width:18px;height:18px}
+.check.right{border-color:var(--ok);background:var(--ok-soft)}
+.check.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.plans .check{margin-bottom:10px}
+
+/* content detective */
+.wiki{border:1px solid #D8D2DA;border-radius:var(--r-md);overflow:hidden;background:#fff}
+.wiki-bar{display:flex;gap:8px;align-items:center;padding:8px 14px;background:#F1EEF3;border-bottom:1px solid #D8D2DA;font-size:.85rem;color:var(--grey)}
+.wiki-bar .dots{display:flex;gap:5px}.wiki-bar .dots i{width:10px;height:10px;border-radius:50%;background:#CFC7D1}
+.wiki-body{padding:20px 24px}
+.wiki-body h3{font-size:1.4rem}
+.hot{background:none;border:2px dashed transparent;border-radius:8px;padding:4px 6px;margin:-4px -6px;text-align:left;color:inherit;font:inherit}
+.hot:hover{border-color:#CDBFCB}
+.hot.found{border:2px solid var(--bad);background:var(--bad-soft)}
+.hot.fine{border:2px solid var(--ok);background:var(--ok-soft)}
+.meta{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;color:var(--grey);margin-bottom:14px}
+.shot{display:block;width:100%;border-radius:10px;background:#EEE9EF;padding:16px;margin:12px 0}
+.shot .fake{display:grid;grid-template-columns:90px 1fr;gap:10px}
+.shot .fake i{display:block;height:12px;border-radius:4px;background:#D6CCD5;margin-bottom:8px}
+.shot .fake .side{background:#CDBDC9;border-radius:6px;min-height:90px}
+.shot em{display:block;font-size:.8rem;color:var(--grey);margin-top:6px;font-style:normal}
+.found-count{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--plum)}
+
+/* dashboard */
+.dash{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.metric{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:16px}
+.metric h4{margin:0 0 10px;font-family:var(--display);color:var(--berry);font-size:1rem}
+.bar{display:grid;grid-template-columns:82px 1fr 52px;align-items:center;gap:8px;font-size:.85rem;margin-bottom:8px}
+.bar .b{height:14px;border-radius:4px;background:#EFE8EE;overflow:hidden}
+.bar .b span{display:block;height:100%;background:var(--plum-2);border-radius:4px}
+.bar.flag .b span{background:var(--gold)}
+.bar.flag{font-weight:700}
+.voice{background:#FBF8FB;border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;margin-top:14px;font-size:.95rem}
+.voice q{font-style:italic}
+
+/* scenario */
+.scene{display:grid;grid-template-columns:1fr 260px;gap:22px}
+.chat{display:flex;flex-direction:column;gap:12px}
+.msg{display:flex;gap:10px;align-items:flex-start}
+.msg svg{width:44px;height:44px;flex:none}
+.msg .txt{background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;max-width:56ch}
+.msg .txt b{display:block;font-family:var(--display);color:var(--plum);font-size:.92rem}
+.msg.me .txt{background:#F3E9F0;border-color:#E3CFDC}
+.csat{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;align-self:start;position:sticky;top:80px}
+.csat .score{font-family:var(--display);font-weight:800;font-size:2.6rem;color:var(--plum)}
+.stars{display:flex;gap:4px;margin:6px 0 10px}
+.stars i{width:24px;height:24px;background:#E7E0E6;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.stars i.on{background:var(--gold)}
+.prompt-box{background:#1E0A18;color:#F5E8F0;border-radius:var(--r-md);padding:16px;font-size:.92rem;white-space:pre-wrap}
+
+/* train the trainer */
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:s}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:16px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--berry);font-family:var(--display);font-weight:800;margin-bottom:8px}
+.steps b{display:block;font-family:var(--display);color:var(--berry)}
+.steps span{font-size:.9rem;color:#4A3A46}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* tam aside */
+.tam{display:flex;gap:14px;align-items:flex-start;background:#FFF8E9;border:1px solid #EED9A8;border-radius:var(--r-lg);padding:16px 18px;margin:0 0 26px}
+.tam svg{width:54px;height:54px;flex:none}
+.tam b{font-family:var(--display);color:var(--berry)}
+.tam p{margin:4px 0 0}
+
+/* finish */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.bdg{text-align:center;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:14px 8px;opacity:.45}
+.bdg.got{opacity:1;border-color:var(--gold)}
+.bdg svg{width:54px;height:54px}
+.bdg b{display:block;font-family:var(--display);font-size:.9rem;color:var(--berry);margin-top:6px}
+.cert{position:relative;background:#fff;border:3px solid var(--plum);border-radius:var(--r-lg);padding:34px;text-align:center;overflow:hidden}
+.cert::after{content:"";position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;background:var(--gold);opacity:.25}
+.cert .name{font-family:var(--display);font-weight:800;font-size:2.2rem;color:var(--plum);margin:6px 0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:14px}
+.kpi b{display:block;font-family:var(--display);color:var(--plum)}
+.kpi span{font-size:.9rem}
+.plan90{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.plan90 div{background:var(--berry);color:#fff;border-radius:var(--r-md);padding:16px}
+.plan90 b{font-family:var(--display);color:var(--gold);font-size:1.1rem;display:block;margin-bottom:4px}
+.plan90 p{font-size:.92rem;margin:0}
+input[type=text]{font:inherit;padding:10px 14px;border-radius:999px;border:2px solid var(--line);min-width:260px}
+input[type=text]:focus{border-color:var(--plum);outline:none}
+footer{margin-top:50px;font-size:.85rem;color:var(--grey)}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:var(--berry);color:#fff;padding:12px 20px 12px 12px;border-radius:999px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.2,.9,.3,1.3);z-index:50}
+.toast{visibility:hidden}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast svg{width:40px;height:40px}
+
+/* SOP */
+.sop{background:#fff;border:1px solid var(--line);border-top:8px solid var(--plum);border-radius:var(--r-lg);padding:30px 34px;margin-bottom:26px}
+.sop-head{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}
+.sop-head h3{font-size:1.5rem;margin-bottom:4px}
+.sop-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:0;font-size:.9rem}
+.sop-meta dt{color:var(--grey)}.sop-meta dd{margin:0;font-weight:700}
+.sop h4{font-family:var(--display);color:var(--plum);font-size:1.1rem;margin:22px 0 8px}
+.sop-steps{margin:0;padding-left:22px}
+.sop-steps li{margin-bottom:10px;padding-left:4px;max-width:78ch}
+.sop-why{display:inline-block;background:var(--gold-soft);color:var(--berry);font-size:.82rem;font-weight:700;padding:1px 8px;border-radius:99px;margin-left:4px}
+.sop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sop-grid div{border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;background:#FBF8FB}
+.sop-grid b{display:block;color:var(--berry)}.sop-grid span{font-size:.9rem}
+.sop-table{width:100%;border-collapse:collapse;font-size:.93rem}
+.sop-table th{text-align:left;background:var(--berry);color:#fff;padding:9px 12px;font-weight:700}
+.sop-table td{border-bottom:1px solid var(--line);padding:9px 12px;vertical-align:top}
+.sop-table tr:nth-child(even) td{background:#FBF8FB}
+.sop-links{margin:0;padding-left:20px}
+/* Slack mock */
+.days{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.days button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;color:var(--ink)}
+.days button[aria-selected="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.slack{background:#fff;border:1px solid #DDD6DC;border-radius:var(--r-md);overflow:hidden;font-size:.97rem;margin-bottom:14px}
+.slack-bar{background:#3F0E40;color:#fff;padding:10px 16px;font-weight:700;display:flex;justify-content:space-between}
+.slack-bar span{font-weight:400;opacity:.75;font-size:.88rem}
+.slack-msg{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:18px 20px}
+.slack-av{width:40px;height:40px;border-radius:8px;background:var(--plum);color:#fff;display:grid;place-items:center;font-weight:800;font-family:var(--display)}
+.slack-who b{margin-right:8px}.slack-who span{color:var(--grey);font-size:.85rem}
+.slack-body p{margin:6px 0;max-width:none}
+.slack-body ul{margin:4px 0 10px;padding-left:22px}
+.slack-body li{margin:3px 0}
+.agenda{list-style:none;padding:0;margin:8px 0 12px}
+.agenda li{display:grid;grid-template-columns:128px 1fr;gap:12px;padding:9px 0;border-top:1px dashed #E7E0E6}
+.agenda time{font-weight:700;color:var(--plum);font-variant-numeric:tabular-nums}
+.agenda b{display:block}
+.agenda small{display:block;color:#4A3A46}
+.link{color:#1264A3;text-decoration:underline}
+.qotd{background:#FFF8E9;border-left:4px solid var(--gold);padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0}
+.reacts{display:flex;gap:6px;margin-top:10px}
+.reacts span{border:1px solid #DDD6DC;border-radius:99px;padding:2px 9px;font-size:.85rem;background:#F8F8F8}
+@media (max-width:900px){.sop-head,.sop-grid,.sop-meta{grid-template-columns:1fr}.agenda li{grid-template-columns:1fr;gap:2px}.sop{padding:22px}}
+@media print{
+  body.print-doc{background:#fff}
+  body.print-doc .top, body.print-doc .path, body.print-doc .toast,
+  body.print-doc section.mod:not(.active),
+  body.print-doc section.mod.active > :not(.printable){display:none !important}
+  body.print-doc section.mod.active{display:block !important;animation:none}
+  body.print-doc .shell{display:block}
+  body.print-doc main{padding:0;max-width:none}
+  body.print-doc .printable{border:0;border-top:6px solid #6B2152;padding:0;margin:0;border-radius:0}
+  body.print-doc .sop-table th, body.print-doc .health td.warn{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.print-doc .sop-steps li, body.print-doc .sop-grid div, body.print-doc tr{break-inside:avoid}
+}
+
+
+
+/* v3 additions */
+.flow{list-style:none;counter-reset:f;padding:0;margin:0;display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.flow li{counter-increment:f;background:#fff;border:1px solid var(--line);border-top:4px solid var(--plum);border-radius:var(--r-sm);padding:10px;font-size:.88rem;display:flex;flex-direction:column;gap:4px}
+.flow li::before{content:counter(f);font-family:var(--display);font-weight:800;color:var(--gold);font-size:1.2rem}
+.flow b{font-family:var(--display);color:var(--berry);font-size:.98rem}
+.flow small{margin-top:auto;color:var(--plum);font-weight:700}
+.helpful{border-top:1px solid #D8D2DA;padding:12px 24px;background:#FBF8FB}
+.card-helpful{border:1px solid var(--line);border-radius:var(--r-md);margin:-10px 0 26px}
+.help-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.help-q{font-weight:700}
+.help-b{border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 14px;font-weight:700;color:var(--ink)}
+.help-b[aria-pressed="true"]{border-color:var(--plum);background:#F3E9F0}
+.help-b:disabled{cursor:default}
+.help-stat{color:var(--grey);font-size:.9rem;margin-left:auto}
+.help-reasons{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.help-r{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:.9rem;color:var(--ink)}
+.help-r[aria-pressed="true"]{border-color:var(--plum);background:var(--plum);color:#fff}
+.help-c{width:100%;max-width:520px;font:inherit;border:2px solid var(--line);border-radius:10px;padding:8px 10px}
+.help-thanks{margin:8px 0 0;color:#14462F}
+.rag{display:flex;gap:4px}
+.rag-b{border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;font-size:.85rem;font-weight:700;color:var(--ink)}
+.rag-green[aria-checked="true"]{background:#22704F;border-color:#22704F;color:#fff}
+.rag-yellow[aria-checked="true"]{background:#F3B33D;border-color:#F3B33D;color:#2A0E22}
+.rag-red[aria-checked="true"]{background:#A4262C;border-color:#A4262C;color:#fff}
+.accounts td{text-align:left !important;vertical-align:middle}
+.accounts tr.row-right td{background:var(--ok-soft) !important}
+.accounts tr.row-wrong td{background:var(--bad-soft) !important}
+.confbar{height:12px;border-radius:99px;background:#EFE8EE;overflow:hidden;margin:8px 0 12px}
+.confbar span{display:block;height:100%;width:40%;background:var(--plum);transition:width .4s ease}
+@media (max-width:1100px){.flow{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:560px){.flow{grid-template-columns:1fr 1fr}.help-stat{margin-left:0}}
+.block .stage{aspect-ratio:auto;min-height:260px}
+.path button{padding:7px 10px}
+.nav-sep{margin:14px 0 4px 10px;font-size:.85rem;color:var(--grey);font-weight:700;position:relative;z-index:1;background:#fff}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.track-card{display:flex;gap:14px;align-items:center;text-align:left;background:#fff;border:2px solid var(--line);border-radius:var(--r-md);padding:14px;color:var(--ink)}
+.track-card svg{width:64px;height:64px;flex:none}
+.track-card b{display:block;font-family:var(--display);font-size:1.1rem;color:var(--berry)}
+.track-card span span{font-size:.92rem;color:#4A3A46}
+.track-card[aria-pressed="true"]{border-color:var(--plum);box-shadow:0 0 0 4px #F3E9F0}
+.track-card[aria-pressed="true"] b::after{content:" ✓";color:var(--plum)}
+.verticals{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.verticals div{border:1px solid var(--line);border-radius:var(--r-md);padding:12px;background:#FBF8FB}
+.verticals b{display:block;font-family:var(--display);color:var(--plum)}
+.verticals span{font-size:.9rem}
+.order{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px;max-width:560px}
+.order li{display:grid;grid-template-columns:34px 1fr 40px 40px;align-items:center;gap:8px;background:#fff;border:2px solid var(--line);border-radius:var(--r-md);padding:8px 10px}
+.order li.right{border-color:var(--ok);background:var(--ok-soft)}
+.order li.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.ord-n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--berry);font-weight:800;font-family:var(--display)}
+.ord-t{font-weight:700}
+.ord-b{border:1px solid var(--line);background:#FBF8FB;border-radius:8px;height:34px;font-size:1rem;color:var(--plum)}
+.ord-b:disabled{opacity:.3;cursor:default}
+.table-wrap{overflow-x:auto}
+.health td.warn{background:#FFF1D6 !important;font-weight:700;color:#7A4A00}
+.health td:not(:first-child),.health th:not(:first-child){text-align:center}
+.cert.locked{filter:grayscale(1);opacity:.45}
+.cert-track{font-family:var(--display);font-weight:600;color:var(--plum);margin-top:4px}
+.exam .xq{border:2px solid var(--line);border-radius:var(--r-md);padding:14px 16px;margin:0 0 14px}
+.exam .xq.right{border-color:var(--ok)}
+.exam .xq.wrong{border-color:var(--bad)}
+.exam legend{font-weight:700;padding:0 6px;display:flex;gap:10px;align-items:flex-start}
+.exam .xn{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--plum);color:#fff;font-family:var(--display);font-weight:800;font-size:.9rem}
+.exam .check{margin-bottom:8px}
+.xwhy{margin:6px 0 0;font-size:.95rem;color:#4A3A46}
+.xq.right .xwhy{color:#14462F}.xq.wrong .xwhy{color:#6B1419}
+.memo-head{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;margin:0 0 12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.memo-head div{display:contents}
+.memo-head dt{color:var(--grey);font-weight:700}
+.memo-head dd{margin:0}
+.tam-note{background:#FFF8E9;border-radius:8px;padding:8px 12px}
+@media (max-width:900px){.tracks,.verticals{grid-template-columns:1fr 1fr}.memo-head{grid-template-columns:1fr}}
+@media (max-width:560px){.tracks,.verticals{grid-template-columns:1fr}.top{gap:10px;padding:10px 14px}.brand{white-space:nowrap;font-size:1rem}.top-snd{padding:5px 10px;font-size:.85rem;margin-left:auto}.badge-count span{display:none}.badge-count::after{content:"/10";font-size:.9rem}.nav-sep{display:none}}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .path{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px}
+  .path ol{display:flex;overflow-x:auto;gap:4px}
+  .path ol::before{display:none}
+  .path button{flex-direction:column;gap:4px;min-width:88px;text-align:center;font-size:.8rem}
+  .path small{display:none}
+  .hero,.sorter,.scene,.kit{grid-template-columns:1fr}
+  .dash,.kpis,.plan90,.checks{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .stage-panel{grid-template-columns:1fr}
+  .csat{position:static}
+  .meter{display:none}
+}
+@media (max-width:560px){
+  .stage{aspect-ratio:auto;grid-template-columns:1fr;text-align:left}
+  .bubble::before{content:none}
+  .controls{flex-wrap:wrap;gap:10px}.controls button{padding:6px 12px;font-size:.9rem}.time{min-width:0}
+  .map{grid-template-columns:1fr 1fr;row-gap:16px}.map::before{display:none}
+  .buckets{grid-template-columns:1fr}
+  .cast{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#" data-go="0" aria-label="Ripple Ready home"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3C20 3 7 17 7 25a13 13 0 0 0 26 0C33 17 20 3 20 3z" fill="#F3B33D"/><path d="M13 26a7 7 0 0 0 7 7" stroke="#2A0E22" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>Ripple Ready</a>
+  <div class="meter" aria-hidden="true">
+    <div class="meter-label"><span>Your progress</span><span id="pct">0%</span></div>
+    <div class="meter-bar"><span id="bar"></span></div>
+  </div>
+  <button class="snd top-snd" aria-pressed="true">🔊 Sound on</button>
+  <div class="badge-count"><i id="bcount">0</i><span>of 10 badges</span></div>
+</header>
+
+<div class="shell">
+<nav class="path" aria-label="Program map">
+  <h2 id="navTitle">Maya's first 90 days</h2>
+  <ol id="nav"></ol>
+</nav>
+
+<main id="main">
+
+<!-- WELCOME -->
+<section class="mod" data-mod="0" aria-labelledby="h0">
+  <div class="hero">
+    <div>
+      <h1 id="h0">Rippling sets up a new employee in 90 seconds. Who sets up the people behind it?</h1>
+      <p class="lede">Ripple Ready is the onboarding program for new Implementation Specialists and Technical Account Managers in Client Experience. You'll follow Maya from her first day to her first customer go-live.</p>
+      <div class="next" style="justify-content:flex-start"><button class="btn" data-go="1">Start the program</button><button class="btn ghost" data-go="8">Skip to the program summary</button></div>
+    </div>
+    <div class="player" data-player="welcome"></div>
+  </div>
+
+  <h3>Meet the people you'll work with</h3>
+  <div class="cast">
+    <div class="person"><span data-char="maya"></span><div><b>Maya</b><span>New Implementation Specialist. You follow her journey.</span></div></div>
+    <div class="person"><span data-char="theo"></span><div><b>Theo</b><span>Technical Account Manager and Maya's onboarding buddy.</span></div></div>
+    <div class="person"><span data-char="dana"></span><div><b>Dana</b><span>HR lead at Brightside Bakery, Maya's first customer.</span></div></div>
+    <div class="person"><span data-char="ripple"></span><div><b>Ripple</b><span>Your guide. Shows up with hints and badges.</span></div></div>
+  </div>
+
+  <div class="block" id="trackPick">
+    <h3>Choose your track</h3>
+    <p>Both tracks share the same modules. Your track changes the onboarding map, the customer scenario and two final assessment questions. You can switch at any time.</p>
+    <div class="tracks">
+      <button class="track-card" data-track="impl" aria-pressed="true"><span data-char="maya"></span><span><b>Implementation</b><span>Follow Maya from her first day to leading a customer go-live.</span></span></button>
+      <button class="track-card" data-track="tam" aria-pressed="false"><span data-char="theo"></span><span><b>Technical Account Management</b><span>Follow Theo from account handoff to running his first quarterly business review.</span></span></button>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>How the program works</h3>
+    <p>Nine short modules and a final assessment, about 60 minutes in total. Each module ends with an activity and a badge, and your progress is saved in this browser. Brightside Bakery, a 45-person bakery with locations in Atlanta, Toronto and London, is the customer in every scenario, so what you practice looks like real work.</p>
+    <p class="hint">Concept sample by Naya Roquemore. Characters, customer and data are fictional. Not affiliated with or endorsed by Rippling.</p>
+  </div>
+</section>
+
+<!-- MODULE 1 -->
+<section class="mod" data-mod="1" aria-labelledby="h1">
+  <h2 id="h1">The onboarding map</h2>
+  <p class="lede">Every new hire in CX follows the same four stages, whatever their time zone or product team. Knowing the map tells you what "ready" means at each step.</p>
+  <div class="goal"><span>🎯</span><span><b>You'll be able to</b> name the four onboarding stages and what a new hire must show before moving on.</span></div>
+
+  <div class="block">
+    <h3>Watch: Maya's first day</h3>
+    <div class="player" data-player="dayone"></div>
+  </div>
+
+  <div class="block">
+    <h3>Explore the four stages</h3>
+    <p class="hint">Select each stage to see its goal, learning and checkpoint.</p>
+    <div class="map" id="map"></div>
+    <div class="stage-panel" id="stagePanel" aria-live="polite"></div>
+  </div>
+
+  <div class="block">
+    <h3>Pick a product focus in days 31–60</h3>
+    <p class="hint">Everyone learns all four product areas first. In the Shadow stage, each new hire goes deeper in one product vertical, chosen with their manager based on team needs.</p>
+    <div class="verticals">
+      <div><b>Payroll</b><span>Multi-country payroll, tax setup, off-cycle runs</span></div>
+      <div><b>Benefits</b><span>Plan setup, enrollment windows, life events</span></div>
+      <div><b>IT</b><span>Devices, app access, security settings</span></div>
+      <div><b>Finance</b><span>Corporate cards, expenses, approvals</span></div>
+    </div>
+  </div>
+
+  <div class="tam"><span data-char="theo"></span><div><b>TAM track</b><p>Theo's path uses the same four stages, but in days 31–60 he shadows account reviews instead of go-lives, and his checkpoint is running a quarterly business review on his own.</p></div></div>
+
+  <div class="block q" id="q1"></div>
+  <div class="next"><button class="btn" data-go="11">Next: Implementation lifecycle</button></div>
+</section>
+
+<!-- MODULE: LIFECYCLE -->
+<section class="mod" data-mod="11" aria-labelledby="h11">
+  <h2 id="h11">From signed contract to first payroll</h2>
+  <p class="lede">Every implementation follows the same seven phases. When you know the order and what goes wrong in each one, customers trust you to lead.</p>
+  <div class="goal"><span>🎯</span><span><b>You'll be able to</b> put the seven implementation phases in order and explain why the test payroll run can't be skipped.</span></div>
+
+  <div class="block">
+    <h3>Watch: Brightside Bakery's implementation</h3>
+    <div class="player" data-player="lifecycle"></div>
+  </div>
+
+  <div class="block">
+    <h3>Put the phases in order</h3>
+    <p class="hint">Use the arrows to move each phase up or down, then check your order.</p>
+    <ol class="order" id="order"></ol>
+    <div class="next" style="justify-content:flex-start"><button class="btn" id="checkOrder">Check my order</button><button class="btn ghost" id="shuffleOrder">Shuffle</button></div>
+    <div class="fb" id="orderFb" role="status"></div>
+  </div>
+
+  <div class="block" id="phaseTable" hidden>
+    <h3>What happens in each phase</h3>
+    <div class="table-wrap"><table class="sop-table">
+      <thead><tr><th scope="col">Phase</th><th scope="col">Maya does</th><th scope="col">Dana does</th><th scope="col">Watch out for</th></tr></thead>
+      <tbody>
+        <tr><td><b>Kickoff</b></td><td>Sets the timeline, roles and go-live date</td><td>Names her project team</td><td>A go-live date chosen before anyone knows the work involved</td></tr>
+        <tr><td><b>Discovery</b></td><td>Maps every country, pay schedule, benefits plan and device need</td><td>Shares current setup and policies</td><td>A missed country or pay group</td></tr>
+        <tr><td><b>Data migration</b></td><td>Imports employee, pay history and tax data from the old provider</td><td>Exports the data and checks it</td><td>Wrong work locations, missing year-to-date pay</td></tr>
+        <tr><td><b>Configuration</b></td><td>Sets up payroll, benefits, devices, apps and approvals</td><td>Approves the settings</td><td>Approval rules nobody signed off on</td></tr>
+        <tr><td><b>Test payroll run</b></td><td>Runs a test payroll and compares it line by line with the old provider</td><td>Checks every difference</td><td>Skipping it to save a week</td></tr>
+        <tr><td><b>Go-live</b></td><td>Stays with Dana while the first real payroll runs</td><td>Submits payroll</td><td>Guessing instead of checking</td></tr>
+        <tr><td><b>Handoff to TAM</b></td><td>Writes the handoff note and books the TAM intro call</td><td>Meets her TAM</td><td>A note with no root causes or open items</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="block q" id="q11"></div>
+
+  <div class="tam"><span data-char="theo"></span><div><b>TAM track</b><p>Theo's work starts at the handoff. His lifecycle runs adoption, quarterly business review, expansion and renewal, and the customer scenario in this program follows that path.</p></div></div>
+  <div class="next"><button class="btn" data-go="2">Next: Explain it like a customer</button></div>
+</section>
+
+<!-- MODULE 2 -->
+<section class="mod" data-mod="2" aria-labelledby="h2">
+  <h2 id="h2">Explain it like a customer</h2>
+  <p class="lede">Customers don't ask about "modules." They ask why a paycheck looks wrong or where a laptop is. Your first skill is hearing the question and knowing which part of the platform answers it.</p>
+  <div class="goal"><span>🎯</span><span><b>You'll be able to</b> match customer questions to Payroll, Benefits, IT or Finance, and explain a concept in plain language.</span></div>
+
+  <div class="block">
+    <h3>Watch: setting up Brightside's first new hire</h3>
+    <div class="player" data-player="setup"></div>
+  </div>
+
+  <div class="block">
+    <h3>Sort Dana's questions</h3>
+    <p class="hint">Drag each question into the right area. On a keyboard or phone, select a question, then select an area.</p>
+    <div class="sorter">
+      <div class="cards" id="pool" aria-label="Customer questions"></div>
+      <div class="buckets" id="buckets"></div>
+    </div>
+    <div class="next" style="justify-content:flex-start"><button class="btn" id="checkSort">Check my answers</button><button class="btn ghost" id="resetSort">Start over</button></div>
+    <div class="fb" id="sortFb" role="status"></div>
+  </div>
+
+  <div class="block q" id="q2"></div>
+
+  <div class="tam"><span data-char="theo"></span><div><b>TAM track</b><p>TAMs get the same questions six months later, usually tied to growth: a new country, a new benefits plan, or 40 new laptops. Theo's version of this activity uses expansion questions.</p></div></div>
+  <div class="next"><button class="btn" data-go="3">Next: Release Radar</button></div>
+</section>
+
+<!-- MODULE 3 -->
+<section class="mod" data-mod="3" aria-labelledby="h3">
+  <h2 id="h3">Release Radar</h2>
+  <p class="lede">The product ships constantly. When a feature launches, onboarding has to be ready before customers start asking about it, not after.</p>
+  <div class="goal"><span>🎯</span><span><b>You'll be able to</b> assess how a product launch affects onboarding and plan the update with Product Operations.</span></div>
+
+  <div class="release block">
+    <span class="tag">Launching in 3 weeks</span>
+    <h3>AI payroll anomaly alerts</h3>
+    <p>Before each payroll run, the platform flags pay changes that look unusual, such as a 40% jump in overtime or a missing tax setup for a new country. Admins must review the flags in a new <b>Approvals</b> step before payroll can run. A new admin setting controls how sensitive the alerts are.</p>
+    <p class="hint">From Product Operations: beta customers are available for walkthroughs next week.</p>
+  </div>
+
+  <div class="block">
+    <h3>Which onboarding materials need an update?</h3>
+    <div class="checks" id="assets"></div>
+    <h3 style="margin-top:22px">How do you roll it out?</h3>
+    <div class="plans" id="plans"></div>
+    <div class="next" style="justify-content:flex-start"><button class="btn" id="checkRadar">Check my plan</button></div>
+    <div class="fb" id="radarFb" role="status"></div>
+  </div>
+
+  <div class="tam"><span data-char="theo"></span><div><b>TAM track</b><p>Theo's customers already run payroll, so the new Approvals step changes their routine. His task: pick which accounts to brief first, starting with those that have employees in more than one country.</p></div></div>
+  <div class="next"><button class="btn" data-go="4">Next: Content Detective</button></div>
+</section>
+
+<!-- MODULE 4 -->
+<section class="mod" data-mod="4" aria-labelledby="h4">
+  <h2 id="h4">Content Detective</h2>
+  <p class="lede">An outdated article is worse than no article, because people trust it. Every page in the knowledge base needs an owner, a review date and screenshots that match the product.</p>
+  <div class="goal"><span>🎯</span><span><b>You'll be able to</b> spot the three most common content problems and say how to fix them.</span></div>
+
+  <div class="block">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <h3 style="margin:0">Find the 3 problems on this page</h3>
+      <span class="found-count" aria-live="polite"><span id="found">0</span> of 3 found</span>
+    </div>
+    <p class="hint">Select anything that looks wrong. Some parts are fine.</p>
+    <div class="wiki">
+      <div class="wiki-bar"><span class="dots"><i></i><i></i><i></i></span>Knowledge base / Implementation / Payroll</div>
+      <div class="wiki-body" id="wiki"></div>
+      <div class="helpful" data-yes="52" data-total="64"></div>
+    </div>
+    <div class="fb" id="wikiFb" role="status"></div>
+  </div>
+
+  <div class="block" id="rules" hidden>
+    <h3>Content rules for every onboarding page</h3>
+    <div class="kit">
+      <div><b>Owner on every page.</b> One named person, not a team, who approves changes.</div>
+      <div><b>Review every 6 months</b> and within one week of any related product launch.</div>
+      <div><b>Version note at the top</b> saying what changed and when.</div>
+      <div><b>Retire, don't hide.</b> Archive old pages and redirect links so bookmarks don't point to stale steps.</div>
+      <div><b>Ask every reader.</b> Every page ends with "Was this page helpful?" Pages rated helpful by fewer than 70% of readers are reviewed within 2 weeks.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Knowledge base health <span class="hint" style="font-family:var(--body);font-weight:400">(sample data, last 30 days)</span></h3>
+    <p class="hint">One page is easy to fix. This view covers onboarding content in Confluence and the LMS, so you can see where content is missing, out of date or not being used.</p>
+    <div class="table-wrap"><table class="sop-table health">
+      <thead><tr><th scope="col">Product area</th><th scope="col">Pages</th><th scope="col">Named owner</th><th scope="col">Reviewed on time</th><th scope="col">Views</th><th scope="col">Searches with no result</th><th scope="col">Rated helpful</th></tr></thead>
+      <tbody>
+        <tr><td><b>Payroll (US)</b></td><td>48</td><td>96%</td><td>90%</td><td>4,210</td><td>12</td><td>91%</td></tr>
+        <tr><td><b>Benefits</b></td><td>35</td><td class="warn">80%</td><td class="warn">62%</td><td>3,880</td><td class="warn">41</td><td class="warn">64%</td></tr>
+        <tr><td><b>IT and devices</b></td><td>22</td><td>100%</td><td>95%</td><td>1,150</td><td>6</td><td>88%</td></tr>
+        <tr><td><b>Finance</b></td><td>18</td><td class="warn">72%</td><td class="warn">55%</td><td>310</td><td>9</td><td>79%</td></tr>
+        <tr><td><b>Global payroll (Canada, UK)</b></td><td class="warn">9</td><td>100%</td><td>89%</td><td>2,740</td><td class="warn">57</td><td class="warn">58%</td></tr>
+      </tbody>
+    </table></div>
+    <p class="hint" style="margin:10px 0 0">Top searches with no result: "Canada tax setup" (22), "UK pension" (19), "life event change" (17).</p>
+  </div>
+  <div class="block q" id="q4"></div>
+
+  <div class="block">
+    <h3>How new content gets made</h3>
+    <p class="hint">Anyone can request content. Every page goes through the same seven steps, so it's accurate when it's published and stays that way.</p>
+    <ol class="flow">
+      <li><b>Request</b><span>Anyone files a content request in Jira: what's missing, who needs it and the evidence, such as failed searches, tickets or a launch.</span><small>Requester</small></li>
+      <li><b>Triage</b><span>Ranked weekly by impact. Product launches first, then the biggest gaps on the health dashboard.</span><small>CX Enablement</small></li>
+      <li><b>Draft</b><span>A 30-minute SME interview, then a draft in the standard template. AI can help draft, and a person checks every line.</span><small>Instructional designer</small></li>
+      <li><b>SME review</b><span>Checks every step against the live product within 3 business days.</span><small>SME</small></li>
+      <li><b>Enablement review</b><span>Plain language, accessibility, screenshots and the template.</span><small>CX Enablement</small></li>
+      <li><b>Publish</b><span>Owner, review date and version note added, then announced in Slack.</span><small>Page owner</small></li>
+      <li><b>Measure</b><span>At 30 days: views, helpfulness rating and searches that still find nothing.</span><small>CX Enablement</small></li>
+    </ol>
+  </div>
+  <div class="block q" id="q4b"></div>
+  <div class="next"><button class="btn" data-go="5">Next: Mission Control</button></div>
+</section>
+
+<!-- MODULE 5 -->
+<section class="mod" data-mod="5" aria-labelledby="h5">
+  <h2 id="h5">Mission Control</h2>
+  <p class="lede">You can't improve onboarding you don't measure. This dashboard tracks three groups of new hires who started in the same month in three offices.</p>
+  <div class="goal"><span>🎯</span><span><b>You'll be able to</b> read onboarding metrics, find the group that needs help and choose a fix that matches the cause.</span></div>
+
+  <div class="block">
+    <h3>October new-hire groups <span class="hint" style="font-family:var(--body);font-weight:400">(sample data)</span></h3>
+    <div class="dash">
+      <div class="metric"><h4>Days to first solo go-live</h4>
+        <div class="bar"><span>Atlanta</span><div class="b"><span style="width:58%"></span></div><span>52</span></div>
+        <div class="bar"><span>London</span><div class="b"><span style="width:61%"></span></div><span>55</span></div>
+        <div class="bar flag"><span>Bengaluru</span><div class="b"><span style="width:87%"></span></div><span>78</span></div>
+      </div>
+      <div class="metric"><h4>Day-30 assessment score</h4>
+        <div class="bar"><span>Atlanta</span><div class="b"><span style="width:91%"></span></div><span>91%</span></div>
+        <div class="bar"><span>London</span><div class="b"><span style="width:89%"></span></div><span>89%</span></div>
+        <div class="bar flag"><span>Bengaluru</span><div class="b"><span style="width:72%"></span></div><span>72%</span></div>
+      </div>
+      <div class="metric"><h4>Customer CSAT on first go-lives</h4>
+        <div class="bar"><span>Atlanta</span><div class="b"><span style="width:92%"></span></div><span>4.6</span></div>
+        <div class="bar"><span>London</span><div class="b"><span style="width:90%"></span></div><span>4.5</span></div>
+        <div class="bar flag"><span>Bengaluru</span><div class="b"><span style="width:80%"></span></div><span>4.0</span></div>
+      </div>
+    </div>
+    <div class="voice">
+      <p><b>From learner feedback:</b> <q>Live sessions start at 10:30 pm our time. I watch the recordings, but I never get to practice global payroll with anyone.</q></p>
+      <p style="margin:0"><b>From manager feedback:</b> <q>They know the product but freeze on multi-country payroll questions with customers.</q></p>
+    </div>
+  </div>
+
+  <div class="block q" id="q5"></div>
+
+  <div class="tam"><span data-char="theo"></span><div><b>TAM track</b><p>For TAMs, the matching metric is account health 90 days after handoff. If it drops for one group, Theo's team runs the same check: what the data shows, what learners say, what managers say.</p></div></div>
+  <div class="next"><button class="btn" data-go="6">Next: Go-live day</button></div>
+</section>
+
+<!-- MODULE 6 -->
+<section class="mod" data-mod="6" aria-labelledby="h6">
+  <h2 id="h6">Go-live day at Brightside Bakery</h2>
+  <p class="lede" id="sceneLede"></p>
+  <div class="goal"><span>🎯</span><span id="sceneGoal"></span></div>
+  <div class="next" style="justify-content:flex-start;margin:0 0 18px"><button class="btn ghost" id="switchScene">Try the TAM scenario</button></div>
+
+  <div class="scene">
+    <div class="block" style="margin:0">
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div id="choices" style="margin-top:16px"></div>
+    </div>
+    <aside class="csat" aria-live="polite">
+      <div class="hint" id="meterLabel">Dana's CSAT</div>
+      <div class="score" id="csat">3.0</div>
+      <div class="stars" id="stars"></div>
+      <p class="hint" style="margin:0" id="meterHint"></p>
+    </aside>
+  </div>
+
+  <div class="block" style="margin-top:26px">
+    <h3>Practice it again with AI</h3>
+    <p>Paste this prompt into an AI assistant your team is approved to use and practice the conversation as many times as you want.</p>
+    <div class="prompt-box" id="prompt"></div>
+    <div class="next" style="justify-content:flex-start"><button class="btn ghost" id="copyPrompt">Copy prompt</button></div>
+  </div>
+  <div class="next"><button class="btn" data-go="15">Next: Account health and renewal</button></div>
+</section>
+
+<!-- MODULE: ACCOUNT HEALTH AND RENEWAL -->
+<section class="mod" data-mod="15" aria-labelledby="h15">
+  <h2 id="h15">Account health and renewal</h2>
+  <p class="lede">After handoff, the TAM's job is to keep customers getting value, spot trouble early and earn the renewal. Implementation choices show up here too: a rushed go-live becomes a red account six months later.</p>
+  <div class="goal"><span>🎯</span><span><b>You'll be able to</b> read account health signals, decide which customer needs you first and run a renewal conversation that starts with the customer's problem.</span></div>
+
+  <div class="block">
+    <h3>Rate each account <span class="hint" style="font-family:var(--body);font-weight:400">(sample data)</span></h3>
+    <p class="hint">Look at all six signals, then choose Green, Yellow or Red for each account.</p>
+    <div class="table-wrap"><table class="sop-table health accounts">
+      <thead><tr><th scope="col">Account</th><th scope="col">Admins active (30 days)</th><th scope="col">Products in use</th><th scope="col">Support tickets (30 days)</th><th scope="col">Last CSAT</th><th scope="col">Main contact</th><th scope="col">Renewal</th><th scope="col">Your rating</th></tr></thead>
+      <tbody id="acctRows"></tbody>
+    </table></div>
+    <div class="next" style="justify-content:flex-start"><button class="btn" id="checkHealth">Check my ratings</button></div>
+    <div class="fb" id="healthFb" role="status"></div>
+  </div>
+
+  <div class="block q" id="q15"></div>
+
+  <div class="block">
+    <h3>Renewal conversation: Northline Logistics</h3>
+    <p class="hint">Sixty days before renewal. Northline's HR lead, who chose the platform, left last month. Theo meets Marcus, the COO, for the first time.</p>
+    <div class="scene">
+      <div style="margin:0">
+        <div class="chat" id="chat2" aria-live="polite"></div>
+        <div id="choices2" style="margin-top:16px"></div>
+      </div>
+      <aside class="csat" aria-live="polite">
+        <div class="hint">Renewal confidence</div>
+        <div class="score" id="conf">40%</div>
+        <div class="confbar" aria-hidden="true"><span id="confFill"></span></div>
+        <p class="hint" style="margin:0">Goes up when Theo listens first, fixes the real problem and gives Marcus proof he can take to his CEO.</p>
+      </aside>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Practice it again with AI</h3>
+    <div class="prompt-box" id="prompt2">You are Marcus Bell, COO of Northline Logistics (300 employees). Renewal is in 60 days. The HR lead who chose the platform left last month, nobody on your team knows the admin side, payroll changes take days, and you opened 19 support tickets this month. A competitor offered a lower price. Be direct and a little skeptical. Only soften if I ask about your team's problems before pitching. After 6 exchanges, step out of character and score me 1-5 on: listening first, solving the real problem, and giving you proof you can share with your CEO.</div>
+    <div class="next" style="justify-content:flex-start"><button class="btn ghost" id="copyPrompt2">Copy prompt</button></div>
+  </div>
+
+  <div class="tam"><span data-char="maya"></span><div><b>Implementation track</b><p>Two of these red flags start during implementation: admins who were never fully trained, and a single customer contact. Maya's handoff note now lists every trained admin, so Theo can spot the risk on day one.</p></div></div>
+  <div class="next"><button class="btn" data-go="7">Next: Train-the-Trainer</button></div>
+</section>
+
+<!-- MODULE 7 -->
+<section class="mod" data-mod="7" aria-labelledby="h7">
+  <h2 id="h7">Train-the-Trainer</h2>
+  <p class="lede">Onboarding scales when subject matter experts can teach it the same way in every office. This is how an SME becomes a certified Ripple Ready trainer.</p>
+  <div class="goal"><span>🎯</span><span><b>You'll be able to</b> describe the four certification steps and decide what happens when an SME doesn't pass.</span></div>
+
+  <div class="block">
+    <h3>The certification path</h3>
+    <ol class="steps">
+      <li><b>Observe</b><span>Watch a certified trainer deliver one full module live.</span></li>
+      <li><b>Co-deliver</b><span>Teach half of a session with the certified trainer in the room.</span></li>
+      <li><b>Solo delivery</b><span>Teach a full module, scored on a rubric. 85% to pass.</span></li>
+      <li><b>Recertify</b><span>Every 6 months, and after any major product launch.</span></li>
+    </ol>
+  </div>
+
+  <div class="block">
+    <h3>What every trainer gets</h3>
+    <div class="kit">
+      <div><b>Facilitator guide</b> with timings, talking points, demo steps and the questions new hires ask most.</div>
+      <div><b>Practice sandbox</b> loaded with Brightside Bakery data so every session uses the same customer.</div>
+      <div><b>Scoring rubric</b> covering accuracy, clarity, pacing and checking for understanding.</div>
+      <div><b>Monthly trainer huddle</b> to share what's changed in the product and what learners are struggling with.</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>Sample session plan: Global payroll lab (90 minutes, live on Zoom)</h3>
+    <div class="table-wrap"><table class="sop-table">
+      <thead><tr><th scope="col">Minutes</th><th scope="col">What happens</th><th scope="col">Trainer does</th></tr></thead>
+      <tbody>
+        <tr><td>0–10</td><td>Warm-up: "What's the hardest payroll question a customer has asked you?"</td><td>Collects answers in chat and links them to today's goals</td></tr>
+        <tr><td>10–25</td><td>Demo: add a Toronto and a London employee</td><td>Explains each decision and pauses for learners to predict the next step</td></tr>
+        <tr><td>25–55</td><td>Hands-on practice in pairs in the sandbox</td><td>Visits each breakout room and coaches with questions, not answers</td></tr>
+        <tr><td>55–70</td><td>Debrief: three real go-live mistakes</td><td>Shares how each one was caught and what the checklist now says</td></tr>
+        <tr><td>70–85</td><td>Knowledge check and a mini scenario</td><td>Reviews results live and reteaches any question under 80%</td></tr>
+        <tr><td>85–90</td><td>Wrap-up and pulse survey</td><td>Confirms next steps and posts the recording</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="block">
+    <h3>Trainer scoring rubric</h3>
+    <p class="hint">Each area is scored from 1 to 4. A solo delivery needs 17 of 20 points (85%) to pass.</p>
+    <div class="table-wrap"><table class="sop-table">
+      <thead><tr><th scope="col">Area</th><th scope="col">4: Strong</th><th scope="col">2: Needs work</th></tr></thead>
+      <tbody>
+        <tr><td><b>Accuracy</b></td><td>Every step and answer matches the current product</td><td>Outdated steps or guessed answers</td></tr>
+        <tr><td><b>Clarity</b></td><td>Plain language with customer examples</td><td>Jargon without examples</td></tr>
+        <tr><td><b>Checks understanding</b></td><td>Asks learners to show or explain, and adjusts on the spot</td><td>Only asks "Any questions?"</td></tr>
+        <tr><td><b>Engagement</b></td><td>Learners practice for at least half the session</td><td>Mostly lecture</td></tr>
+        <tr><td><b>Pacing</b></td><td>Stays on time and covers every objective</td><td>Runs over or skips objectives</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="block q" id="q7"></div>
+  <div class="next"><button class="btn" data-go="12">Next: Final assessment</button></div>
+</section>
+
+<!-- FINAL ASSESSMENT -->
+<section class="mod" data-mod="12" aria-labelledby="h12">
+  <h2 id="h12">Final assessment</h2>
+  <p class="lede">Ten questions from across the program. Score 80% or higher to unlock your certificate. Two questions match your track.</p>
+  <div class="goal"><span>🎯</span><span><b>This checks</b> the knowledge you'll use in your first 90 days, not what you can memorize. Each answer shows an explanation after you submit.</span></div>
+  <form class="block exam" id="exam" onsubmit="return false"></form>
+  <div class="next" style="justify-content:flex-start"><button class="btn" id="submitExam">Submit my answers</button><button class="btn ghost" id="retakeExam" hidden>Try again</button></div>
+  <div class="fb" id="examFb" role="status"></div>
+  <div class="next"><button class="btn" data-go="8">See your results</button></div>
+</section>
+
+<!-- FINISH -->
+<section class="mod" data-mod="8" aria-labelledby="h8">
+  <h2 id="h8">You're Ripple Ready</h2>
+  <p class="lede">You made it through the program. Here's what you earned along the way.</p>
+
+  <div class="block">
+    <h3>Your badges</h3>
+    <div class="badges" id="badges"></div>
+  </div>
+
+  <div class="block">
+    <h3>Your certificate</h3>
+    <label for="who" class="hint">Type your name to add it to the certificate.</label><br>
+    <input type="text" id="who" placeholder="Your name" autocomplete="name" style="margin:8px 0 18px">
+    <div class="fb show meh" id="certLock" style="margin:0 0 16px">Pass the final assessment to unlock your certificate. <button class="btn ghost" data-go="12" style="margin-left:8px;padding:6px 14px">Take the assessment</button></div>
+    <div class="cert" id="cert">
+      <div class="hint">This certifies that</div>
+      <div class="name" id="certName">Your name</div>
+      <div>completed Ripple Ready, Client Experience onboarding</div>
+      <div class="cert-track" id="certTrack">Implementation track</div>
+      <p class="hint" id="certBadges" style="margin:12px auto 0"></p>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>How this program would be measured</h3>
+    <div class="kpis">
+      <div class="kpi"><b>Time-to-productivity</b><span>Days from start date to first solo go-live or QBR.</span></div>
+      <div class="kpi"><b>Knowledge retention</b><span>Day-30 and day-60 assessment scores, compared over time.</span></div>
+      <div class="kpi"><b>Customer impact</b><span>CSAT on each new hire's first five customer projects.</span></div>
+      <div class="kpi"><b>Learner feedback</b><span>Short survey after each stage plus a day-90 check-in.</span></div>
+      <div class="kpi"><b>Manager feedback</b><span>Readiness rating from each manager at day 30, 60 and 90.</span></div>
+      <div class="kpi"><b>Content health</b><span>Pages reviewed on time with a named owner, page views, helpfulness ratings and searches that find nothing.</span></div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h3>My first 90 days running this program</h3>
+    <div class="plan90">
+      <div><b>Days 1–30: Listen</b><p>Audit current onboarding with CX leaders, Implementation and TAM managers. Shadow new hires. Baseline every metric above.</p></div>
+      <div><b>Days 31–60: Build</b><p>Fix the top three gaps. Set up the Release Radar process with Product Operations. Start certifying SME trainers in each region.</p></div>
+      <div><b>Days 61–90: Scale</b><p>Launch the updated program for the next new-hire group. Share first results and a roadmap with CX leadership.</p></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Designed and built by Naya Roquemore as a concept sample for the Program Manager, CX Enablement Onboarding role. All characters, companies and data are fictional. Not affiliated with or endorsed by Rippling.</p>
+    <div class="next" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" data-go="9">Open the go-live SOP</button><button class="btn ghost" data-go="10">See the daily schedule</button><button class="btn ghost" data-go="13">Manager and buddy guide</button><button class="btn ghost" data-go="14">Leadership readout</button><button class="btn ghost" id="restart">Clear my progress and start over</button></div>
+  </footer>
+</section>
+
+<!-- SOP -->
+<section class="mod" data-mod="9" aria-labelledby="h9">
+  <h2 id="h9">Training material: Go-live and handoff SOP</h2>
+  <p class="lede">The step-by-step guide that goes with Ripple Ready. New hires bookmark it on Day 1 and use it for every customer go-live after onboarding.</p>
+  <div class="next" style="justify-content:flex-start;margin:0 0 20px"><button class="btn" data-print="sop">Print or save as PDF</button></div>
+
+  <article class="sop printable" id="sop">
+    <header class="sop-head">
+      <div>
+        <h3>SOP: Customer go-live and TAM handoff</h3>
+        <p class="hint" style="margin:0">Implementation and Technical Account Management, Client Experience</p>
+      </div>
+      <dl class="sop-meta">
+        <div><dt>Owner</dt><dd>Naya Roquemore, Program Manager, CX Enablement</dd></div>
+        <div><dt>Version</dt><dd>1.0, Dec 2026</dd></div>
+        <div><dt>Last reviewed</dt><dd>Dec 2026</dd></div>
+        <div><dt>Next review</dt><dd>Jun 2027, or within 1 week of a related product launch</dd></div>
+      </dl>
+    </header>
+
+    <h4>Purpose</h4>
+    <p>Every customer's first payroll runs correctly, and the Technical Account Manager (TAM) gets everything they need to take over the account without re-asking the customer.</p>
+
+    <h4>When to use it</h4>
+    <p>Starting 5 business days before a customer's first payroll, through the TAM handoff 2 business days after go-live.</p>
+
+    <h4>Steps</h4>
+    <ol class="sop-steps">
+      <li><b>5 days before go-live: check every work location.</b> Confirm each employee's work location matches the country they work in. Any employee outside the US needs that country's tax setup. <span class="sop-why">Most common go-live error.</span></li>
+      <li><b>4 days before: run the payroll preview with the customer.</b> Share your screen and compare the employee count to the customer's list. Every missing person is a stop sign.</li>
+      <li><b>3 days before: confirm benefits.</b> Check that every eligible employee received an enrollment invite and the enrollment window dates are correct.</li>
+      <li><b>3 days before: confirm devices and apps.</b> Laptops shipped and app accounts (Slack, Microsoft 365) created for anyone starting that week.</li>
+      <li><b>2 days before: review alerts in Approvals.</b> Walk the admin through any flagged pay changes so they know how to approve or fix them.</li>
+      <li><b>Go-live day: stay with the customer.</b> Be available on Zoom while payroll is submitted. If something breaks, work it with the customer on screen. Never guess on payroll.</li>
+      <li><b>Within 2 business days: write the handoff note in Confluence</b> using the template below, then book a 15-minute intro call between the customer and their TAM.</li>
+    </ol>
+
+    <h4>Handoff note template</h4>
+    <div class="sop-grid">
+      <div><b>Customer and contacts</b><span>Company, admin name, best way to reach them</span></div>
+      <div><b>What's live</b><span>Payroll countries, benefits plans, devices and apps in use</span></div>
+      <div><b>Issues and root causes</b><span>What happened, why, and how it was fixed</span></div>
+      <div><b>Open items</b><span>Anything not finished, with an owner and due date</span></div>
+      <div><b>Customer goals</b><span>What they want next, such as a new country or new hires</span></div>
+      <div><b>Suggested improvements</b><span>Anything that should change in the go-live checklist or training</span></div>
+    </div>
+
+    <h4>Escalation</h4>
+    <table class="sop-table">
+      <thead><tr><th scope="col">If this happens</th><th scope="col">Do this</th><th scope="col">Within</th></tr></thead>
+      <tbody>
+        <tr><td>Employees missing from the payroll preview</td><td>Check work location and tax setup with the customer, then rerun the preview</td><td>Same day</td></tr>
+        <tr><td>Problem you can't solve before payroll runs</td><td>Post in #implementation-escalations and tag your manager and TAM buddy</td><td>1 hour</td></tr>
+        <tr><td>Product bug</td><td>Log it with steps and screenshots, and tell the customer the next update time</td><td>Same day</td></tr>
+        <tr><td>Steps in this SOP don't match the product</td><td>Comment on the Confluence page and tag the owner</td><td>1 business day</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Related resources</h4>
+    <ul class="sop-links">
+      <li>Go-live checklist (Confluence)</li>
+      <li>Global payroll quick reference: US, Canada, UK</li>
+      <li>Benefits enrollment job aid</li>
+      <li>Ripple Ready program, Modules 2, 3 and 6</li>
+    </ul>
+
+    <h4>Version history</h4>
+    <p class="hint" style="margin:0">1.0, Dec 2026: First version. Added step 1 (work location check) after a Toronto payroll issue during a go-live.</p>
+  </article>
+  <div class="helpful card-helpful" data-yes="38" data-total="41"></div>
+  <div class="next"><button class="btn" data-go="10">Next: Daily training schedule</button></div>
+</section>
+
+<!-- DAILY SCHEDULE -->
+<section class="mod" data-mod="10" aria-labelledby="h10">
+  <h2 id="h10">Daily training schedule</h2>
+  <p class="lede">Posted in the cohort's Slack channel each morning before anyone clocks in, so every new hire knows what's happening today and where to be.</p>
+
+  <div class="days" role="tablist" aria-label="Week 1 days" id="dayTabs"></div>
+
+  <div class="slack" id="slack" role="tabpanel" aria-live="polite"></div>
+  <div class="next" style="justify-content:flex-start"><button class="btn" id="copySlack">Copy post for Slack</button><span class="hint" id="copyNote" style="align-self:center"></span></div>
+
+  <div class="block" style="margin-top:26px">
+    <h3>Why the post is built this way</h3>
+    <div class="kit">
+      <div><b>Posted before clock-in.</b> Everyone starts the day knowing where to be, so nobody loses the first 15 minutes looking for links.</div>
+      <div><b>Every session has an owner, a link and a goal.</b> New hires know who to ask and why the session matters.</div>
+      <div><b>Question of the day.</b> A low-pressure way for a remote cohort across time zones to get to know each other.</div>
+      <div><b>Ends with a pulse survey.</b> Two minutes of feedback each day shows problems in Week 1, not Week 6.</div>
+    </div>
+  </div>
+  <div class="next"><button class="btn" data-go="13">Next: Manager and buddy guide</button></div>
+</section>
+
+<!-- MANAGER AND BUDDY GUIDE -->
+<section class="mod" data-mod="13" aria-labelledby="h13">
+  <h2 id="h13">Manager and buddy guide</h2>
+  <p class="lede">New hires ramp faster when their manager and buddy know exactly what to do each week. This one-page guide goes to both before Day 1.</p>
+  <div class="next" style="justify-content:flex-start;margin:0 0 20px"><button class="btn" data-print="guide">Print or save as PDF</button></div>
+
+  <article class="sop printable" id="guide">
+    <header class="sop-head">
+      <div>
+        <h3>Manager and buddy guide: Ripple Ready</h3>
+        <p class="hint" style="margin:0">For managers and onboarding buddies of new Implementation Specialists and TAMs</p>
+      </div>
+      <dl class="sop-meta">
+        <div><dt>Owner</dt><dd>Naya Roquemore, Program Manager, CX Enablement</dd></div>
+        <div><dt>Version</dt><dd>1.0, Dec 2026</dd></div>
+        <div><dt>Last reviewed</dt><dd>Dec 2026</dd></div>
+        <div><dt>Next review</dt><dd>Jun 2027</dd></div>
+      </dl>
+    </header>
+
+    <h4>Your role at each stage</h4>
+    <div class="table-wrap"><table class="sop-table">
+      <thead><tr><th scope="col">Stage</th><th scope="col">Manager</th><th scope="col">Buddy</th></tr></thead>
+      <tbody>
+        <tr><td><b>Pre-boarding</b></td><td>Send a welcome note, confirm laptop and accounts, block time on Day 1</td><td>Send a hello message and book the first 1:1</td></tr>
+        <tr><td><b>Days 1–30: Learn</b></td><td>Weekly 30-minute 1:1 and review assessment results</td><td>Two check-ins a week. Answer every question, and share real customer examples</td></tr>
+        <tr><td><b>Days 31–60: Shadow</b></td><td>Choose the product focus and assign two shadow projects</td><td>Bring the new hire into your live calls and review their handoff note or account plan</td></tr>
+        <tr><td><b>Days 61–90: Own</b></td><td>Assign the first solo go-live or QBR and join the kickoff</td><td>Be backup on the day and debrief within 24 hours</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Readiness ratings at days 30, 60 and 90</h4>
+    <div class="table-wrap"><table class="sop-table">
+      <thead><tr><th scope="col">Rating</th><th scope="col">What it looks like</th></tr></thead>
+      <tbody>
+        <tr><td><b>4: Ready on their own</b></td><td>Handles customer work without help and explains decisions clearly</td></tr>
+        <tr><td><b>3: Ready with support</b></td><td>Handles most work and asks for help with unusual cases</td></tr>
+        <tr><td><b>2: Getting there</b></td><td>Knows the product but needs coaching on live customer work</td></tr>
+        <tr><td><b>1: Not yet</b></td><td>Gaps in core product knowledge</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>What happens with the ratings</h4>
+    <ul class="sop-links">
+      <li>Ratings go into the Mission Control dashboard next to assessment scores and customer CSAT.</li>
+      <li>A rating of 1 or 2 at day 60 starts a coaching plan, built with CX Enablement within one week.</li>
+      <li>When several people in one group get the same low rating, we change the program, not just coach the person.</li>
+    </ul>
+
+    <h4>Weekly buddy check-in (15 minutes)</h4>
+    <ol class="sop-steps">
+      <li>What went well this week?</li>
+      <li>What's still confusing?</li>
+      <li>What will you try next week? Log the answer in the shared tracker.</li>
+    </ol>
+  </article>
+  <div class="next"><button class="btn" data-go="14">Next: Leadership readout</button></div>
+</section>
+
+<!-- LEADERSHIP READOUT -->
+<section class="mod" data-mod="14" aria-labelledby="h14">
+  <h2 id="h14">Leadership readout: onboarding program audit</h2>
+  <p class="lede">Thirty days into the role, I audit the current program and bring CX leadership one page: what I found, what I recommend and what I need from them.</p>
+  <div class="next" style="justify-content:flex-start;margin:0 0 20px"><button class="btn" data-print="readout">Print or save as PDF</button></div>
+
+  <article class="sop printable memo" id="readout">
+    <dl class="memo-head">
+      <div><dt>To</dt><dd>VP, Client Experience; Directors of Implementation and Technical Account Management</dd></div>
+      <div><dt>From</dt><dd>Naya Roquemore, Program Manager, CX Enablement</dd></div>
+      <div><dt>Date</dt><dd>Day 30 in role</dd></div>
+      <div><dt>Subject</dt><dd>CX onboarding audit: 3 findings, 3 recommendations, 3 decisions needed</dd></div>
+    </dl>
+
+    <h4>Summary</h4>
+    <p>New hires in Atlanta and London reach their first solo go-live in about 53 days. Bengaluru takes 78. TAMs have no structured path, and global payroll has the biggest content gap. Three changes could cut average time-to-productivity by an estimated 15% within two new-hire groups.</p>
+
+    <h4>What I reviewed</h4>
+    <p>3 new-hire groups (62 people), 132 onboarding pages, 48 learner and manager surveys, and 12 interviews with CX leaders, managers and trainers.</p>
+
+    <h4>Findings</h4>
+    <div class="table-wrap"><table class="sop-table">
+      <thead><tr><th scope="col">Finding</th><th scope="col">Evidence</th><th scope="col">Impact</th></tr></thead>
+      <tbody>
+        <tr><td><b>Time zones decide who ramps fast</b></td><td>78 days to first go-live in Bengaluru vs. 52 in Atlanta. Live sessions run at 10:30 pm local time.</td><td>Slower ramp and lower first go-live CSAT (4.0 vs. 4.6)</td></tr>
+        <tr><td><b>Global payroll content is missing</b></td><td>57 searches a month find nothing. Only 9 pages exist.</td><td>New hires guess or interrupt SMEs</td></tr>
+        <tr><td><b>TAMs learn only by shadowing</b></td><td>No TAM checkpoints or practice QBRs. Account health varies widely by TAM.</td><td>Uneven customer experience after handoff</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Recommendations</h4>
+    <div class="table-wrap"><table class="sop-table">
+      <thead><tr><th scope="col">Recommendation</th><th scope="col">Owner</th><th scope="col">Cost</th><th scope="col">Expected result</th></tr></thead>
+      <tbody>
+        <tr><td><b>Regional live sessions, plus one certified SME trainer per region</b></td><td>CX Enablement with regional managers</td><td>2 trainer hours a week per region</td><td>Bengaluru first go-live under 60 days within two groups</td></tr>
+        <tr><td><b>15 new global payroll pages, and a work-location check on the go-live checklist</b></td><td>CX Enablement with payroll SMEs</td><td>3 weeks of SME time</td><td>Half as many failed searches; fewer go-live payroll errors</td></tr>
+        <tr><td><b>Launch the TAM track with a practice QBR checkpoint</b></td><td>CX Enablement with the TAM Director</td><td>4 weeks to build</td><td>Every new TAM runs a scored practice QBR by day 75</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Decisions I need from you</h4>
+    <ol class="sop-steps">
+      <li>Approve 2 trainer hours a week per region.</li>
+      <li>Ask payroll leads to name 2 SMEs for 3 weeks.</li>
+      <li>Name a TAM Director as sponsor for the new track.</li>
+    </ol>
+
+    <h4>Change rollout: the new work-location check</h4>
+    <div class="table-wrap"><table class="sop-table">
+      <thead><tr><th scope="col">Step</th><th scope="col">When</th><th scope="col">How</th></tr></thead>
+      <tbody>
+        <tr><td><b>Explain why</b></td><td>Week 1</td><td>Share the Toronto payroll story and the data at the CX all-hands</td></tr>
+        <tr><td><b>Train</b></td><td>Weeks 1–2</td><td>15-minute session, updated SOP and go-live checklist</td></tr>
+        <tr><td><b>Support</b></td><td>Weeks 2–4</td><td>Office hours; buddies spot-check each first go-live</td></tr>
+        <tr><td><b>Reinforce</b></td><td>Week 4 on</td><td>Check is required on every go-live; wins called out in Slack</td></tr>
+        <tr><td><b>Measure</b></td><td>Monthly</td><td>Go-live payroll errors and CSAT, reported in this readout</td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>How I'll report progress</h4>
+    <p>A monthly one-page update with time-to-productivity, day-30 scores, CSAT, account health after handoff and content health (including page helpfulness ratings), plus what changed in the program and why.</p>
+    <p class="hint" style="margin:0">Sample data for illustration.</p>
+  </article>
+  <div class="next"><button class="btn ghost" data-go="0">Back to the start</button></div>
+</section>
+
+</main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastIcon"></span><span id="toastText"></span></div>
+
+<script>
+/* ---------- characters ---------- */
+function person(o){
+  const hair = {
+    bun:`<circle cx="60" cy="24" r="13" fill="${o.hair}"/><path d="M33 50c0-18 12-28 27-28s27 10 27 28c-6-9-16-13-27-13s-21 4-27 13z" fill="${o.hair}"/>`,
+    short:`<path d="M34 48c0-17 11-26 26-26s26 9 26 26c-5-6-14-10-26-10s-21 4-26 10z" fill="${o.hair}"/>`,
+    pony:`<path d="M33 52c0-19 12-30 27-30s27 11 27 30c-6-10-16-14-27-14s-21 4-27 14z" fill="${o.hair}"/><path d="M84 40c10 6 12 22 4 32" stroke="${o.hair}" stroke-width="9" fill="none" stroke-linecap="round"/>`
+  }[o.style];
+  const glasses = o.glasses ? `<g fill="none" stroke="#2A0E22" stroke-width="2.4"><circle cx="50" cy="56" r="7"/><circle cx="70" cy="56" r="7"/><path d="M57 56h6"/></g>` : '';
+  return `<svg viewBox="0 0 120 120" role="img" aria-label="${o.name}"><circle cx="60" cy="60" r="58" fill="${o.bg}"/>
+  <path d="M22 118c4-24 19-34 38-34s34 10 38 34z" fill="${o.top}"/>
+  <rect x="53" y="70" width="14" height="16" rx="5" fill="${o.skin}"/>
+  <circle cx="60" cy="54" r="24" fill="${o.skin}"/>${hair}
+  <circle cx="50" cy="56" r="2.8" fill="#2A0E22"/><circle cx="70" cy="56" r="2.8" fill="#2A0E22"/>${glasses}
+  <path d="M51 66q9 7 18 0" stroke="#2A0E22" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <circle cx="44" cy="64" r="3.5" fill="#E8798F" opacity=".35"/><circle cx="76" cy="64" r="3.5" fill="#E8798F" opacity=".35"/></svg>`;
+}
+const RIPPLE = `<svg viewBox="0 0 120 120" role="img" aria-label="Ripple"><circle cx="60" cy="60" r="58" fill="#4A1A3C"/>
+<path d="M60 14C60 14 28 52 28 74a32 32 0 0 0 64 0C92 52 60 14 60 14z" fill="#F3B33D"/>
+<circle cx="50" cy="72" r="4" fill="#2A0E22"/><circle cx="70" cy="72" r="4" fill="#2A0E22"/>
+<path d="M50 84q10 8 20 0" stroke="#2A0E22" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M41 58q4-10 12-14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/></svg>`;
+const CHARS = {
+  maya: person({name:'Maya',skin:'#8D5A3B',hair:'#24131F',style:'bun',top:'#6B2152',bg:'#F3E3EC'}),
+  theo: person({name:'Theo',skin:'#D9A47A',hair:'#4A2E1E',style:'short',top:'#F3B33D',bg:'#FCE9C2',glasses:true}),
+  dana: person({name:'Dana',skin:'#F1C6A5',hair:'#B2552E',style:'pony',top:'#2E6A8E',bg:'#E2EEF5'}),
+  marcus: person({name:'Marcus',skin:'#5C3A21',hair:'#1C1C1C',style:'short',top:'#3D5A80',bg:'#E3E9F2'}),
+  ripple: RIPPLE
+};
+const NAMES = {maya:'Maya',theo:'Theo',dana:'Dana',ripple:'Ripple',marcus:'Marcus'};
+document.querySelectorAll('[data-char]').forEach(el=>el.innerHTML=CHARS[el.dataset.char]);
+
+/* ---------- progress, nav, badges ---------- */
+const MODS = {
+  0:{t:'Welcome',s:'Choose your track'},
+  1:{t:'The onboarding map',s:'Days 0–90',badge:'Map Maker'},
+  11:{t:'Implementation lifecycle',s:'Contract to handoff',badge:'Lifecycle Pro'},
+  2:{t:'Explain it like a customer',s:'Payroll, benefits, IT, finance',badge:'Plain Talker'},
+  3:{t:'Release Radar',s:'Product launches',badge:'Release Ready'},
+  4:{t:'Content Detective',s:'Knowledge management',badge:'Content Detective'},
+  5:{t:'Mission Control',s:'Onboarding metrics',badge:'Data Driver'},
+  6:{t:'Customer scenario',s:'Go-live or QBR',badge:'Customer Pro'},
+  15:{t:'Account health and renewal',s:'Keep and grow customers',badge:'Account Keeper'},
+  7:{t:'Train-the-Trainer',s:'Certify SMEs',badge:'Trainer Builder'},
+  12:{t:'Final assessment',s:'10 questions, 80% to pass',badge:'Ripple Ready Certified'},
+  8:{t:'Results',s:'Badges and certificate'},
+  9:{t:'Go-live SOP',s:'Training material'},
+  10:{t:'Daily schedule',s:'Week 1 Slack posts'},
+  13:{t:'Manager and buddy guide',s:'Readiness ratings'},
+  14:{t:'Leadership readout',s:'Program audit'}
+};
+const ORDER=[0,1,11,2,3,4,5,6,15,7,12,8,9,10,13,14];
+const BADGES=[1,11,2,3,4,5,6,15,7,12];
+const done = new Set();
+let track='impl', learnerName='';
+const store={
+  get(){ try{ return JSON.parse(localStorage.getItem('rippleReady')||'null'); }catch(e){ return null; } },
+  set(){ try{ localStorage.setItem('rippleReady', JSON.stringify({done:[...done],track,name:learnerName})); }catch(e){} },
+  clear(){ try{ localStorage.removeItem('rippleReady'); }catch(e){} }
+};
+const nav = document.getElementById('nav');
+ORDER.forEach((id,pos)=>{
+  if(id===9){ const sep=document.createElement('li'); sep.className='nav-sep'; sep.innerHTML='<span>Resources</span>'; nav.appendChild(sep); }
+  const m=MODS[id], li=document.createElement('li');
+  const mark = id===0?'★': id===8?'✓': id===9?'§': id===10?'☰': id===13?'◎': id===14?'▤': pos;
+  li.dataset.id=id;
+  li.innerHTML=`<button data-go="${id}"><span class="stop">${mark}</span><span>${m.t}<small>${m.s}</small></span></button>`;
+  nav.appendChild(li);
+});
+function badgeSvg(id){
+  const n=BADGES.indexOf(id)+1;
+  const hue=['#6B2152','#8A3A6E','#2A0E22'][n%3];
+  return `<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 3l7 6 9-1 3 9 8 5-3 9 3 9-8 5-3 9-9-1-7 6-7-6-9 1-3-9-8-5 3-9-3-9 8-5 3-9 9 1z" fill="#F3B33D"/><circle cx="30" cy="30" r="16" fill="${hue}"/><text x="30" y="36" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="16" fill="#fff">${id===12?'★':n}</text></svg>`;
+}
+let toastTimer;
+function updateProgress(){
+  const pct=Math.round(done.size/BADGES.length*100);
+  document.getElementById('pct').textContent=pct+'%';
+  document.getElementById('bar').style.width=pct+'%';
+  document.getElementById('bcount').textContent=done.size;
+  nav.querySelectorAll('li[data-id]').forEach(li=>li.classList.toggle('done',done.has(+li.dataset.id)));
+}
+function complete(id,silent){
+  if(done.has(id)) return;
+  done.add(id); updateProgress(); store.set();
+  if(!silent){
+    const t=document.getElementById('toast');
+    document.getElementById('toastIcon').innerHTML=badgeSvg(id);
+    document.getElementById('toastText').textContent=`Badge earned: ${MODS[id].badge}`;
+    setTimeout(()=>SFX.badge(),350);
+    t.classList.add('show'); clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>t.classList.remove('show'),3200);
+  }
+  renderBadges();
+}
+function renderBadges(){
+  const box=document.getElementById('badges');
+  box.innerHTML=BADGES.map(id=>`<div class="bdg ${done.has(id)?'got':''}">${badgeSvg(id)}<b>${MODS[id].badge}</b><span class="hint">${done.has(id)?'Earned':'Not yet'}</span></div>`).join('');
+  const got=BADGES.filter(id=>done.has(id)).map(id=>MODS[id].badge);
+  document.getElementById('certBadges').textContent = got.length ? `Badges earned: ${got.join(', ')}` : 'Complete the modules to add badges here.';
+  const passed=done.has(12);
+  document.getElementById('cert').classList.toggle('locked',!passed);
+  document.getElementById('certLock').hidden=passed;
+  document.getElementById('certTrack').textContent = track==='tam' ? 'Technical Account Management track' : 'Implementation track';
+}
+let current=0;
+function go(n,quiet){
+  n=+n;
+  document.querySelectorAll('section.mod').forEach(s=>s.classList.toggle('active',+s.dataset.mod===n));
+  nav.querySelectorAll('button[data-go]').forEach(b=>{ if(+b.dataset.go===n) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current'); });
+  Object.values(players).forEach(p=>p.pause());
+  current=n;
+  window.scrollTo({top:0});
+  const h=document.querySelector(`section.mod[data-mod="${n}"] h1, section.mod[data-mod="${n}"] h2`);
+  if(h && !quiet){h.setAttribute('tabindex','-1');h.focus({preventScroll:true});}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]'); if(b){e.preventDefault();go(b.dataset.go);}});
+
+
+/* ---------- animated video player ---------- */
+function mockSetup(step){
+  const rows=[['New hire','Priya Shah, Pastry Chef'],['Work location','Toronto, Canada'],['Payroll and Canadian tax','Set up'],['Benefits enrollment','Invite sent'],['Laptop','Shipping to home'],['Apps: Slack, Microsoft 365','Accounts created']];
+  const clocks=['0:00','0:12','0:31','0:48','1:05','1:19','1:28'];
+  return `<div class="mock"><div class="mock-head"><span>Brightside Bakery: add employee</span><span class="clock">${clocks[Math.min(step,6)]}</span></div>`+
+   rows.map((r,i)=>`<div class="mock-row ${i===step?'on':''}"><span>${r[0]}</span><span class="${i<step?'ok':i===step?'':'wait'}">${i<step?'✓ '+r[1]:i===step?r[1]:'Waiting'}</span></div>`).join('')+`</div>`;
+}
+const SCENES = {
+  welcome:[
+    {who:'ripple',text:"Hi, I'm Ripple. Welcome to Client Experience onboarding."},
+    {who:'maya',text:"I'm Maya. I just joined the Implementation team in Atlanta."},
+    {who:'theo',text:"And I'm Theo, a Technical Account Manager. I'll be Maya's buddy for her first 90 days."},
+    {who:'dana',text:"I'm Dana from Brightside Bakery. Maya is setting up our company on the platform."},
+    {who:'ripple',text:"Follow Maya, earn seven badges, and you'll know exactly how CX onboards its people."}
+  ],
+  dayone:[
+    {who:'maya',text:"Day one. My laptop, apps and first payroll were set up before I logged in. Now I get to learn how that happens."},
+    {who:'theo',text:"Here's the plan. Days 1 to 30 you learn the product. Days 31 to 60 you shadow live go-lives with me."},
+    {who:'theo',text:"Days 61 to 90, you lead a go-live yourself, and I'm the backup."},
+    {who:'ripple',text:"Each stage ends with a checkpoint, so you and your manager always know what ready looks like."},
+    {who:'maya',text:"Clear goals, a buddy, and a real customer by day 74. Let's go."}
+  ],
+  lifecycle:[
+    {who:'ripple',text:"Every implementation has seven phases. Here's the path Brightside Bakery took."},
+    {who:'maya',text:"Kickoff and discovery: we set the go-live date and mapped every country, pay schedule and benefits plan."},
+    {who:'maya',text:"Then data migration and configuration: we moved Brightside's data from their old provider and set up payroll, benefits, devices and apps."},
+    {who:'theo',text:"Next comes the test payroll run. Compare it line by line with the old system. That's where problems show up safely."},
+    {who:'dana',text:"Go-live day was calm, because we had already caught the surprises."},
+    {who:'theo',text:"After go-live, Maya hands the account to me. My job is adoption, growth and renewal."}
+  ],
+  setup:[
+    {who:'ripple',text:"Watch Maya add Brightside's newest baker. Count how many systems one record updates.",step:0},
+    {who:'maya',text:"First, the employee record and work location. Toronto means Canadian payroll rules.",step:1},
+    {who:'maya',text:"Payroll and tax set themselves up from the location.",step:2},
+    {who:'maya',text:"Benefits: Priya gets an enrollment invite with her plan options.",step:3},
+    {who:'maya',text:"IT: a laptop ships to her home, and her Slack and Microsoft 365 accounts are created.",step:5},
+    {who:'ripple',text:"Done in under 90 seconds. One record, four areas: Payroll, Benefits, IT and Finance. That's what you'll explain to customers.",step:6}
+  ]
+};
+/* ---------- sound: narration voices + effects ---------- */
+let soundOn = true;
+const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+let VOICES = {};
+function pickVoices(){
+  if(!canSpeak) return;
+  const all = speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+  if(!all.length) return;
+  const find = re => all.find(v=>re.test(v.name));
+  const fem = find(/samantha|zira|jenny|aria|female|victoria|karen|moira|tessa|serena|ava|allison|susan|google us english/i);
+  const fem2 = find(/karen|moira|tessa|serena|google uk english female|hazel|libby|sonia|fiona/i) || fem;
+  const male = find(/daniel|david|guy|mark|alex|fred|ryan|male|tom|aaron|google uk english male/i);
+  const any = all[0];
+  VOICES = {
+    maya:  {v: fem || any,  pitch:1.0,  rate:1.0},
+    theo:  {v: male || any, pitch: male?1.0:0.75, rate:0.97},
+    dana:  {v: fem2 || any, pitch: (fem2&&fem2!==fem)?1.05:1.25, rate:1.02},
+    ripple:{v: fem || any,  pitch:1.45, rate:1.06}
+  };
+}
+if(canSpeak){ pickVoices(); speechSynthesis.onvoiceschanged = pickVoices; }
+
+let actx;
+function tone(freqs, dur=0.12, type='sine', gap=0.09, vol=0.12){
+  if(!soundOn) return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended') actx.resume();
+    freqs.forEach((f,i)=>{
+      const o=actx.createOscillator(), g=actx.createGain(), t=actx.currentTime+i*gap;
+      o.type=type; o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+0.02); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t+dur+0.05);
+    });
+  }catch(e){}
+}
+const SFX = {
+  right: ()=>tone([660,880],0.16,'sine',0.1),
+  wrong: ()=>tone([220,180],0.2,'triangle',0.12,0.1),
+  badge: ()=>tone([523,659,784,1047],0.22,'sine',0.11,0.14),
+  click: ()=>tone([440],0.06,'sine',0,0.06)
+};
+function setSound(on){
+  soundOn = on;
+  document.querySelectorAll('.snd').forEach(b=>{b.setAttribute('aria-pressed',on); const l=on?'Sound on':'Sound off'; if(b.hasAttribute('data-compact')){b.textContent=on?'🔊':'🔇'; b.setAttribute('aria-label',l); b.title=l;} else b.textContent=(on?'🔊 ':'🔇 ')+l;});
+  if(!on && canSpeak) speechSynthesis.cancel();
+  if(!on) Object.values(players).forEach(p=>p.soundOff());
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('.snd'); if(b) setSound(!soundOn); });
+
+/* ---------- animated video player with narration ---------- */
+const players={};
+function makePlayer(el){
+  const key=el.dataset.player, scenes=SCENES[key];
+  el.innerHTML=`<div class="stage"><div class="who"></div><div class="bubble"></div></div>
+  <p class="caption" aria-live="polite"></p>
+  <div class="controls"><button class="play" aria-label="Play video">▶ Play</button><div class="track" aria-hidden="true"><span></span></div><span class="time">0:00</span><button class="snd" data-compact aria-pressed="true" aria-label="Sound on" title="Sound on">🔊</button><button class="cc" aria-pressed="true" aria-label="Captions on" title="Captions on">CC</button></div>`;
+  const stage=el.querySelector('.stage'), who=el.querySelector('.who'), bubble=el.querySelector('.bubble'),
+        cap=el.querySelector('.caption'), btn=el.querySelector('.play'), fill=el.querySelector('.track span'),
+        time=el.querySelector('.time'), cc=el.querySelector('.cc');
+  const est=scenes.map(s=>Math.max(3200,s.text.length*65));      // estimated ms per scene
+  const total=est.reduce((a,b)=>a+b,0);
+  const startOf=i=>est.slice(0,i).reduce((a,b)=>a+b,0);
+  let idx=0, playing=false, sceneStart=0, timer=null, raf=null, token=0;
+  function fmt(ms){const s=Math.round(ms/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}
+  function render(i){
+    const s=scenes[i];
+    who.innerHTML=CHARS[s.who];
+    bubble.innerHTML=`<b>${NAMES[s.who]}</b>${s.text}`;
+    cap.textContent=`${NAMES[s.who]}: ${s.text}`;
+    let v=stage.querySelector('.visual');
+    if(s.step!==undefined){ if(!v){v=document.createElement('div');v.className='visual';stage.appendChild(v);stage.classList.add('has-visual');} v.innerHTML=mockSetup(s.step);}
+    else if(v){v.remove();stage.classList.remove('has-visual');}
+  }
+  function tick(){
+    if(!playing) return;
+    const el2=Math.min(performance.now()-sceneStart, est[idx]);
+    const t=startOf(idx)+el2;
+    fill.style.width=(t/total*100)+'%'; time.textContent=fmt(t)+' / '+fmt(total);
+    raf=requestAnimationFrame(tick);
+  }
+  function next(my){
+    if(my!==token || !playing) return;
+    if(idx<scenes.length-1){ idx++; runScene(); }
+    else { end(); }
+  }
+  function runScene(){
+    const my=++token;
+    render(idx); sceneStart=performance.now();
+    clearTimeout(timer);
+    const s=scenes[idx];
+    if(soundOn && canSpeak){
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(s.text);
+      const cfg=VOICES[s.who]; if(cfg){ if(cfg.v) u.voice=cfg.v; u.pitch=cfg.pitch; u.rate=cfg.rate; }
+      u.lang='en-US';
+      let spoke=false;
+      u.onstart=()=>{spoke=true;};
+      u.onend=()=>setTimeout(()=>next(my),450);
+      u.onerror=()=>setTimeout(()=>next(my),est[idx]);
+      try{ speechSynthesis.speak(u); }catch(err){ clearTimeout(timer); timer=setTimeout(()=>next(my), est[idx]); return; }
+      // safety net: if the browser never starts or finishes speaking, keep the video moving
+      timer=setTimeout(()=>{ if(!spoke) next(my); else timer=setTimeout(()=>next(my), est[idx]*1.6); }, 2500);
+    } else {
+      timer=setTimeout(()=>next(my), est[idx]);
+    }
+  }
+  function end(){
+    playing=false; token++; clearTimeout(timer); cancelAnimationFrame(raf);
+    fill.style.width='100%'; time.textContent=fmt(total)+' / '+fmt(total);
+    btn.textContent='↺ Replay'; btn.setAttribute('aria-label','Replay video'); who.classList.remove('talk');
+  }
+  const api={
+    play(){
+      Object.entries(players).forEach(([k,p])=>{ if(k!==key) p.pause(); });
+      if(btn.textContent.includes('Replay')) idx=0;
+      playing=true; btn.textContent='❚❚ Pause'; btn.setAttribute('aria-label','Pause video'); who.classList.add('talk');
+      runScene(); cancelAnimationFrame(raf); raf=requestAnimationFrame(tick);
+    },
+    pause(){
+      if(!playing) return;
+      playing=false; token++; clearTimeout(timer); cancelAnimationFrame(raf);
+      if(canSpeak) speechSynthesis.cancel();
+      btn.textContent='▶ Resume'; btn.setAttribute('aria-label','Resume video'); who.classList.remove('talk');
+    },
+    soundOff(){ if(playing){ token++; clearTimeout(timer); const my=++token; sceneStart=performance.now(); timer=setTimeout(()=>next(my), est[idx]); } },
+    isPlaying:()=>playing
+  };
+  btn.addEventListener('click',()=>{ if(actx && actx.state==='suspended') actx.resume(); playing?api.pause():api.play(); });
+  cc.addEventListener('click',()=>{const on=cc.getAttribute('aria-pressed')!=='true'; cc.setAttribute('aria-pressed',on); const l=on?'Captions on':'Captions off'; cc.setAttribute('aria-label',l); cc.title=l; cc.style.opacity=on?1:.55; cap.hidden=!on;});
+  render(0); time.textContent='0:00 / '+fmt(total);
+  players[key]=api;
+}
+document.querySelectorAll('[data-player]').forEach(makePlayer);
+
+
+/* ---------- reusable multiple choice ---------- */
+function mcq(id,q,mod){
+  const box=document.getElementById(id);
+  box.innerHTML=`<fieldset><legend>${q.q}</legend>${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${o.t}</button>`).join('')}</fieldset><div class="fb" role="status"></div>`;
+  const fb=box.querySelector('.fb');
+  box.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const o=q.opts[+b.dataset.i];
+    box.querySelectorAll('.opt').forEach(x=>x.classList.remove('right','wrong'));
+    b.classList.add(o.ok?'right':'wrong');
+    fb.className='fb show '+(o.ok?'good':'meh'); fb.textContent=o.fb;
+    (o.ok?SFX.right:SFX.wrong)();
+    if(o.ok && mod) complete(mod);
+  }));
+}
+
+/* ---------- module 1 ---------- */
+const STAGES_TAM=[
+  {n:'0',t:'Pre-boarding',d:'Week before start',goal:'Arrive ready: laptop, accounts and a welcome note from your manager and buddy.',learn:'A 15-minute "how CX works" video and your 90-day plan.',check:'Can log in to every tool on day one.',metric:'100% of tools ready by day one.'},
+  {n:'30',t:'Learn',d:'Days 1–30',goal:'Understand Payroll, Benefits, IT and Finance, and how account health is measured.',learn:'Short modules, sandbox practice and a tour of the account health dashboard.',check:'Day-30 assessment, 85% to pass, plus a mock account review.',metric:'Day-30 assessment score.'},
+  {n:'60',t:'Shadow',d:'Days 31–60',goal:'See real customer relationships after go-live.',learn:'Shadow two QBRs and one renewal call with your buddy, and take over one handoff.',check:'Your buddy signs off on your first account plan.',metric:'Manager readiness rating at day 60.'},
+  {n:'90',t:'Own',d:'Days 61–90',goal:'Run your first quarterly business review with your buddy as backup.',learn:'Weekly coaching with your manager and a QBR template.',check:'First solo QBR rated 4.5 or higher by the customer.',metric:'Days to first solo QBR and account health 90 days later.'}
+];
+const STAGES=[
+  {n:'0',t:'Pre-boarding',d:'Week before start',goal:'Arrive ready: laptop, accounts and a welcome note from your manager and buddy.',learn:'A 15-minute "how CX works" video and your 90-day plan.',check:'Can log in to every tool on day one.',metric:'100% of tools ready by day one.'},
+  {n:'30',t:'Learn',d:'Days 1–30',goal:'Understand Payroll, Benefits, IT and Finance well enough to explain them to a customer.',learn:'Short modules, a sandbox account and daily practice with Brightside Bakery data.',check:'Day-30 assessment, 85% to pass, plus a mock customer demo.',metric:'Day-30 assessment score.'},
+  {n:'60',t:'Shadow',d:'Days 31–60',goal:'See real go-lives from kickoff to first payroll.',learn:'Shadow two implementations with your buddy and write the handoff note for one.',check:'Buddy signs off on your handoff note and call notes.',metric:'Manager readiness rating at day 60.'},
+  {n:'90',t:'Own',d:'Days 61–90',goal:'Lead your first customer go-live with your buddy as backup.',learn:'Weekly coaching with your manager and a go-live checklist.',check:'First solo go-live with CSAT of 4.5 or higher.',metric:'Days to first solo go-live and its CSAT.'}
+];
+const map=document.getElementById('map'), panel=document.getElementById('stagePanel'); const seen=new Set(); let currentStage=0;
+map.innerHTML=STAGES.map((s,i)=>`<button aria-pressed="false" data-i="${i}"><span class="dot">${s.n}</span><b>${s.t}</b><small>${s.d}</small></button>`).join('');
+function showStage(i){
+  currentStage=i; const s=(track==='tam'?STAGES_TAM:STAGES)[i]; seen.add(i);
+  map.querySelectorAll('button').forEach((b,k)=>{b.setAttribute('aria-pressed',k===i); if(seen.has(k)) b.classList.add('seen');});
+  panel.innerHTML=`<div><h4>Goal</h4><p>${s.goal}</p></div><div><h4>What they learn</h4><p>${s.learn}</p></div><div><h4>Checkpoint</h4><p>${s.check}</p></div><div><h4>What we measure</h4><p>${s.metric}</p></div>`;
+}
+map.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>showStage(+b.dataset.i)));
+showStage(0);
+mcq('q1',{q:"It's day 45. Where should Maya be, and what proves she's ready to move on?",opts:[
+  {t:'Learn stage. She passes the day-30 assessment again.',ok:false,fb:'Day 45 is past the Learn stage. The assessment is the day-30 checkpoint.'},
+  {t:'Shadow stage. Her buddy signs off on her handoff note and call notes.',ok:true,fb:"Right. Days 31–60 are about shadowing real go-lives, and Theo's sign-off is the checkpoint."},
+  {t:'Own stage. She leads a go-live on her own.',ok:false,fb:'Not yet. Leading a go-live starts in days 61–90, with a buddy as backup.'}
+]},1);
+
+/* ---------- lifecycle module ---------- */
+const PHASES=['Kickoff','Discovery','Data migration','Configuration','Test payroll run','Go-live','Handoff to TAM'];
+const orderEl=document.getElementById('order');
+let orderNow=[], orderOk=false, skipOk=false;
+function drawOrder(){
+  orderEl.innerHTML=orderNow.map((p,i)=>`<li data-p="${p}"><span class="ord-n">${i+1}</span><span class="ord-t">${p}</span>
+    <button class="ord-b" data-mv="-1" data-i="${i}" aria-label="Move ${p} up" ${i===0?'disabled':''}>↑</button>
+    <button class="ord-b" data-mv="1" data-i="${i}" aria-label="Move ${p} down" ${i===orderNow.length-1?'disabled':''}>↓</button></li>`).join('');
+}
+function shuffleOrder(){
+  orderNow=['Configuration','Go-live','Kickoff','Test payroll run','Handoff to TAM','Data migration','Discovery'];
+  if(document.getElementById('orderFb').classList.contains('show')) orderNow=[...orderNow].sort(()=>Math.random()-.5);
+  drawOrder(); document.getElementById('orderFb').className='fb';
+}
+orderEl.addEventListener('click',e=>{
+  const b=e.target.closest('.ord-b'); if(!b) return;
+  const i=+b.dataset.i, j=i+(+b.dataset.mv); if(j<0||j>=orderNow.length) return;
+  [orderNow[i],orderNow[j]]=[orderNow[j],orderNow[i]]; SFX.click(); drawOrder();
+  const nb=orderEl.querySelector(`.ord-b[data-i="${j}"][data-mv="${b.dataset.mv}"]`)||orderEl.querySelector(`.ord-b[data-i="${j}"]`); if(nb) nb.focus();
+});
+document.getElementById('shuffleOrder').addEventListener('click',shuffleOrder);
+document.getElementById('checkOrder').addEventListener('click',()=>{
+  const fb=document.getElementById('orderFb');
+  let right=0; orderEl.querySelectorAll('li').forEach((li,i)=>{const ok=li.dataset.p===PHASES[i]; li.classList.toggle('right',ok); li.classList.toggle('wrong',!ok); if(ok) right++;});
+  orderOk = right===PHASES.length;
+  (orderOk?SFX.right:SFX.wrong)();
+  if(orderOk){ fb.className='fb show good'; fb.textContent='All seven in order. The table below shows what happens in each phase.'; document.getElementById('phaseTable').hidden=false; if(skipOk) complete(11); }
+  else { fb.className='fb show meh'; fb.textContent=`${right} of 7 in the right spot. Hint: the test payroll run always comes right before go-live.`; }
+});
+shuffleOrder();
+mcq('q11',{q:'Dana wants to skip the test payroll run so Brightside can go live a week early. What do you say?',opts:[
+  {t:"Sure. We can fix anything that comes up after go-live.",ok:false,fb:"After go-live, mistakes land on real paychecks. That's the most expensive time to find them."},
+  {t:"Explain that the test run catches pay errors before real paychecks, offer to run it this week with her team, and keep the go-live date only if the test is clean.",ok:true,fb:"Right. You protect her employees' pay and still look for a way to help her timeline."},
+  {t:"Escalate to your manager before answering.",ok:false,fb:"You know the answer and why it matters. Escalate only if Dana still wants to skip it after you explain."}
+]},null);
+document.getElementById('q11').addEventListener('click',e=>{const b=e.target.closest('.opt'); if(b && b.classList.contains('right')){skipOk=true; if(orderOk) complete(11); else {const f=document.querySelector('#q11 .fb'); f.textContent+=' Put the phases in order to earn the badge.';}}});
+
+/* ---------- module 2 ---------- */
+const QS=[
+  {id:'a',t:"“Why didn't overtime show up on Jordan's paycheck?”",a:'Payroll'},
+  {id:'b',t:'“Can our new hire add her spouse to the dental plan?”',a:'Benefits'},
+  {id:'c',t:"“Our new designer's laptop still hasn't arrived.”",a:'IT'},
+  {id:'d',t:'“Can new hires get Slack automatically on day one?”',a:'IT'},
+  {id:'e',t:'“Who sets the spending limit on our managers’ corporate cards?”',a:'Finance'},
+  {id:'f',t:'“When does open enrollment end this year?”',a:'Benefits'}
+];
+const AREAS=['Payroll','Benefits','IT','Finance'];
+const pool=document.getElementById('pool'), buckets=document.getElementById('buckets');
+let selected=null;
+function cardEl(q){
+  const b=document.createElement('button'); b.className='qcard'; b.textContent=q.t; b.dataset.id=q.id; b.draggable=true; b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',()=>{ if(b.closest('.bucket')){pool.appendChild(b); b.classList.remove('right','wrong'); return;} selected = selected===b?null:b; pool.querySelectorAll('.qcard').forEach(c=>c.setAttribute('aria-pressed',c===selected)); });
+  b.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',q.id);});
+  return b;
+}
+function buildSort(){
+  pool.innerHTML=''; selected=null;
+  QS.forEach(q=>pool.appendChild(cardEl(q)));
+  buckets.innerHTML=AREAS.map(a=>`<div class="bucket" data-area="${a}"><button class="bhead">${a}</button></div>`).join('');
+  buckets.querySelectorAll('.bucket').forEach(bk=>{
+    bk.querySelector('.bhead').addEventListener('click',()=>{ if(selected){SFX.click();bk.appendChild(selected); selected.setAttribute('aria-pressed','false'); selected=null;} });
+    bk.addEventListener('dragover',e=>{e.preventDefault();bk.classList.add('over');});
+    bk.addEventListener('dragleave',()=>bk.classList.remove('over'));
+    bk.addEventListener('drop',e=>{e.preventDefault();bk.classList.remove('over');const c=document.querySelector(`.qcard[data-id="${e.dataTransfer.getData('text/plain')}"]`); if(c){bk.appendChild(c); c.setAttribute('aria-pressed','false'); if(selected===c) selected=null;}});
+  });
+  document.getElementById('sortFb').className='fb';
+}
+buildSort();
+document.getElementById('resetSort').addEventListener('click',buildSort);
+document.getElementById('checkSort').addEventListener('click',()=>{
+  const fb=document.getElementById('sortFb');
+  if(pool.querySelectorAll('.qcard').length){fb.className='fb show meh';fb.textContent=`Place all six questions first. ${pool.querySelectorAll('.qcard').length} left to sort.`;return;}
+  let right=0;
+  buckets.querySelectorAll('.bucket').forEach(bk=>bk.querySelectorAll('.qcard').forEach(c=>{
+    const ok=QS.find(q=>q.id===c.dataset.id).a===bk.dataset.area; c.classList.toggle('right',ok); c.classList.toggle('wrong',!ok); if(ok) right++;
+  }));
+  if(right===6){fb.className='fb show good';fb.textContent='All six correct. Laptops and app access both belong to IT, because one employee record drives devices and software.';}
+  else{fb.className='fb show meh';fb.textContent=`${right} of 6 correct. Select a red card to send it back, then try again.`;}
+  (right===6?SFX.right:SFX.wrong)();
+  sortOk = right===6; if(sortOk && plainOk) complete(2);
+});
+let sortOk=false, plainOk=false;
+mcq('q2',{q:'Dana asks: “What’s an enrollment window?” Which answer would she understand fastest?',opts:[
+  {t:'It is the qualifying-event-driven eligibility period governed by plan administration rules.',ok:false,fb:"Accurate, but it's jargon. Dana would need a second explanation."},
+  {t:"It's the set time when employees can pick or change their health plans. Outside that time, they can only change plans after a big life event, like having a baby.",ok:true,fb:'Yes. Plain words, one example, and it answers what Dana needs to know.'},
+  {t:'It just means the benefits page is open.',ok:false,fb:"Too vague. Dana still wouldn't know when or why it matters."}
+]},null);
+document.getElementById('q2').addEventListener('click',e=>{const b=e.target.closest('.opt'); if(b && b.classList.contains('right')){plainOk=true; if(sortOk) complete(2); else {const f=document.querySelector('#q2 .fb'); f.textContent+=' Finish the sorting activity to earn the badge.';}}});
+
+/* ---------- module 3 ---------- */
+const ASSETS=[
+  {t:'Payroll run basics module',ok:true,why:'The new Approvals step changes how every payroll run works.'},
+  {t:'Customer go-live checklist',ok:true,why:'Admins must review alerts before the first payroll, so it belongs on the checklist.'},
+  {t:'Admin settings job aid',ok:true,why:'It needs the new alert sensitivity setting.'},
+  {t:'Benefits enrollment module',ok:false,why:'Alerts only affect payroll runs.'},
+  {t:'Laptop shipping SOP',ok:false,why:'Device shipping is not affected.'},
+  {t:'Welcome video',ok:false,why:'It stays accurate, so no rework is needed.'}
+];
+const PLANS=[
+  {t:'Wait until after launch and update content when support tickets show what confuses people.',ok:false,why:'New hires and customers would be working from outdated steps for weeks.'},
+  {t:'Get beta access through Product Operations, update the three affected materials, brief trainers a week before launch, and add one knowledge check.',ok:true,why:'Ready before launch, sized to the change, and trainers stay consistent.'},
+  {t:'Rebuild the whole onboarding program around AI features.',ok:false,why:'Too big for one feature. It would delay the update and touch content that is still accurate.'}
+];
+document.getElementById('assets').innerHTML=ASSETS.map((a,i)=>`<label class="check"><input type="checkbox" value="${i}"><span>${a.t}</span></label>`).join('');
+document.getElementById('plans').innerHTML=PLANS.map((p,i)=>`<label class="check"><input type="radio" name="plan" value="${i}"><span>${p.t}</span></label>`).join('');
+document.getElementById('checkRadar').addEventListener('click',()=>{
+  const fb=document.getElementById('radarFb');
+  const picked=[...document.querySelectorAll('#assets input')].map(i=>i.checked);
+  const plan=document.querySelector('#plans input:checked');
+  if(!plan){fb.className='fb show meh';fb.textContent='Choose a rollout plan, then check again.';return;}
+  let ok=true; const notes=[];
+  document.querySelectorAll('#assets .check').forEach((c,i)=>{const good=picked[i]===ASSETS[i].ok; c.classList.toggle('right',good&&picked[i]); c.classList.toggle('wrong',!good); if(!good){ok=false;notes.push(`${ASSETS[i].t}: ${ASSETS[i].why}`);}});
+  const P=PLANS[+plan.value]; document.querySelectorAll('#plans .check').forEach((c,i)=>{c.classList.toggle('right',P.ok&&i===+plan.value);c.classList.toggle('wrong',!P.ok&&i===+plan.value);});
+  if(!P.ok){ok=false;notes.push(`Rollout plan: ${P.why}`);}
+  (ok?SFX.right:SFX.wrong)();
+  if(ok){fb.className='fb show good';fb.textContent='Strong plan. Three materials updated, trainers briefed, and everything is ready before customers see the feature.';complete(3);}
+  else{fb.className='fb show meh';fb.textContent='Not quite. '+notes.join(' ');}
+});
+
+/* ---------- module 4 ---------- */
+const HOTS=[
+  {id:'title',bad:false,html:'<h3>How to run an off-cycle payroll</h3>',msg:'The title is clear and says exactly what the page helps with.'},
+  {id:'owner',bad:true,html:'<span>Owner: <i>none assigned</i></span>',msg:'No owner. If nobody owns the page, nobody updates it after a launch.'},
+  {id:'review',bad:true,html:'<span>Last reviewed: March 2025</span>',msg:'Last reviewed over a year ago. Onboarding pages should be reviewed every 6 months.'},
+  {id:'tags',bad:false,html:'<span>Tags: payroll, implementation</span>',msg:'Tags look right and help people find the page.'},
+  {id:'steps',bad:false,html:'<ol style="margin:0;padding-left:20px"><li>Open Payroll and select Run off-cycle payroll.</li><li>Choose the employees and pay date.</li><li>Review the approval flags, then submit.</li></ol>',msg:'The steps match the current product, including the new approval flags.'},
+  {id:'shot',bad:true,html:'<span class="fake"><span class="side"></span><span><i style="width:80%"></i><i style="width:60%"></i><i style="width:70%"></i><i style="width:40%"></i></span></span><em>Screenshot: payroll home (old left-side menu)</em>',msg:'Outdated screenshot. It shows the old menu, so new hires will look for buttons that moved.'}
+];
+const wiki=document.getElementById('wiki'); const found=new Set();
+wiki.innerHTML=`${hot('title')}<div class="meta">${hot('owner')}${hot('review')}${hot('tags')}</div><p>Use an off-cycle payroll to pay someone outside the normal schedule, such as a final paycheck or a missed bonus.</p>${hot('steps')}<div class="shot">${hot('shot')}</div>`;
+function hot(id){const h=HOTS.find(x=>x.id===id);return `<button class="hot" data-id="${id}" ${id==='shot'?'style="display:block;width:100%"':''}>${h.html}</button>`;}
+wiki.querySelectorAll('.hot').forEach(b=>b.addEventListener('click',()=>{
+  const h=HOTS.find(x=>x.id===b.dataset.id); const fb=document.getElementById('wikiFb');
+  if(found.size===3) return;
+  (h.bad?SFX.right:SFX.click)();
+  b.classList.add(h.bad?'found':'fine');
+  if(h.bad) found.add(h.id);
+  document.getElementById('found').textContent=found.size;
+  fb.className='fb show '+(h.bad?'meh':'good'); fb.textContent=h.msg;
+  if(found.size===3){fb.className='fb show good';fb.textContent='All three found: no owner, an expired review date and an outdated screenshot. Here are the rules that prevent them.';document.getElementById('rules').hidden=false;wikiOk=true; checkContent(); if(!(healthOk&&smeOk)) fb.textContent+=' Then answer the two questions below to earn the badge.';}
+}));
+
+let wikiOk=false, healthOk=false, smeOk=false;
+function checkContent(){ if(wikiOk&&healthOk&&smeOk) complete(4); }
+mcq('q4',{q:'You have time to fix one product area this month. Where do you start?',opts:[
+  {t:'Finance. It has the fewest views, so it must be out of date.',ok:false,fb:"Low views can just mean fewer questions. Finance needs owners, but it isn't what's slowing new hires down most."},
+  {t:'Global payroll. 57 searches a month find nothing and there are only 9 pages, so write the missing pages with a payroll SME.',ok:true,fb:'Yes. People are looking and finding nothing, which is a coverage gap. It also matches the Bengaluru feedback in Mission Control.'},
+  {t:'US payroll. It has the most views, so it matters most.',ok:false,fb:"It's popular and healthy: 96% owned and 90% reviewed on time."},
+  {t:'Rewrite every page so it all matches.',ok:false,fb:'That spends weeks on pages that are already fine. Start where the data shows the biggest gap.'}
+]},null);
+document.getElementById('q4').addEventListener('click',e=>{const b=e.target.closest('.opt'); if(b && b.classList.contains('right')){healthOk=true; checkContent(); if(!done.has(4)){const f=document.querySelector('#q4 .fb'); f.textContent+=' Finish the other parts of this module to earn the badge.';}}});
+mcq('q4b',{q:"A payroll SME hasn't reviewed a new global payroll page after 5 business days, and the feature it covers launches in 2 days. What do you do?",opts:[
+  {t:'Publish it without SME review so it is ready for launch.',ok:false,fb:'An unreviewed page can teach the wrong steps on day one. Accuracy comes before speed.'},
+  {t:'Send the SME the 3 sections to check and a 20-minute review slot, copy their manager, and publish a short "what\'s changing" note until the full page is reviewed.',ok:true,fb:'Yes. You make the review easy, escalate politely and still give people something accurate for launch day.'},
+  {t:'Wait. The SME is busy and will get to it.',ok:false,fb:'Then the launch goes out with nothing. Make the review smaller and easier, and escalate if needed.'}
+]},null);
+document.getElementById('q4b').addEventListener('click',e=>{const b=e.target.closest('.opt'); if(b && b.classList.contains('right')){smeOk=true; checkContent(); if(!done.has(4)){const f=document.querySelector('#q4b .fb'); f.textContent+=' Finish the other parts of this module to earn the badge.';}}});
+
+/* ---------- helpfulness rating widget ---------- */
+const HELP_REASONS=['Steps are out of date','A step is missing','Hard to understand',"Not what I was looking for"];
+document.querySelectorAll('.helpful').forEach(w=>{
+  let yes=+w.dataset.yes, total=+w.dataset.total;
+  const stat=()=>`${Math.round(yes/total*100)}% of ${total} readers found this helpful`;
+  w.innerHTML=`<div class="help-row"><span class="help-q">Was this page helpful?</span><button class="help-b" data-v="yes">👍 Yes</button><button class="help-b" data-v="no">👎 No</button><span class="help-stat">${stat()}</span></div><div class="help-more" hidden></div>`;
+  const more=w.querySelector('.help-more');
+  w.querySelectorAll('.help-b').forEach(b=>b.addEventListener('click',()=>{
+    if(w.dataset.voted) return;
+    w.dataset.voted='1'; total++; if(b.dataset.v==='yes') yes++;
+    w.querySelectorAll('.help-b').forEach(x=>{x.disabled=true; x.setAttribute('aria-pressed',x===b);});
+    w.querySelector('.help-stat').textContent=stat(); SFX.click();
+    more.hidden=false;
+    if(b.dataset.v==='yes'){ more.innerHTML='<p class="help-thanks">Thanks. Your rating goes to the page owner.</p>'; }
+    else {
+      more.innerHTML=`<p style="margin:8px 0 6px;font-weight:700">What was the problem?</p><div class="help-reasons">${HELP_REASONS.map(r=>`<button class="help-r" aria-pressed="false">${r}</button>`).join('')}</div>
+      <label class="sr" for="hc${total}">Anything else?</label><textarea id="hc${total}" class="help-c" rows="2" placeholder="Anything else? (optional)"></textarea>
+      <button class="btn ghost help-send" style="margin-top:8px;padding:7px 16px">Send feedback</button>`;
+      more.querySelectorAll('.help-r').forEach(r=>r.addEventListener('click',()=>r.setAttribute('aria-pressed',r.getAttribute('aria-pressed')!=='true')));
+      more.querySelector('.help-send').addEventListener('click',()=>{
+        const picked=[...more.querySelectorAll('.help-r[aria-pressed="true"]')].map(r=>r.textContent);
+        more.innerHTML=`<p class="help-thanks">Thanks. The page owner gets your feedback${picked.length?` (${picked.join(', ')})`:''}. Pages rated helpful by fewer than 70% of readers are reviewed within 2 weeks.</p>`;
+        SFX.right();
+      });
+    }
+  }));
+});
+
+/* ---------- module 5 ---------- */
+mcq('q5',{q:'What should you change for the Bengaluru group?',opts:[
+  {t:'Add more slides to the global payroll module.',ok:false,fb:"The content isn't the problem. They watch it. They don't get to practice it."},
+  {t:'Run live sessions at Bengaluru-friendly times, add hands-on global payroll practice in the sandbox, and certify a local SME trainer.',ok:true,fb:'Yes. The data and both kinds of feedback point to time zones and missing practice, and a local trainer keeps it from coming back.'},
+  {t:'Wait for next quarter’s data to be sure.',ok:false,fb:"Three metrics and two kinds of feedback agree. Waiting means another group falls behind."},
+  {t:'Extend onboarding to 120 days for everyone.',ok:false,fb:'Atlanta and London are on track. A change for everyone would slow down the groups that are doing well.'}
+]},5);
+
+/* ---------- module 6: customer scenarios ---------- */
+const SCN={
+ impl:{title:'Go-live day at Brightside Bakery',me:'maya',label:"Dana's CSAT",
+  lede:"Day 74. Maya is leading her first go-live, with Theo on standby. Payroll runs Friday. Your choices decide how Dana rates the experience.",
+  goal:"<b>You'll be able to</b> work a live customer issue to its root cause and hand the account to a TAM with a useful note.",
+  hint:'Goes up when Maya solves the real problem and keeps Dana informed.',
+  prompt:"You are Dana, HR lead at Brightside Bakery (45 employees in Atlanta, Toronto and London). Payroll runs Friday and two Toronto employees are missing from the payroll preview. You are stressed but polite. Answer my questions as Dana would. Only reveal that their work location is set to the US if I ask the right questions. After 6 exchanges, step out of character and score me 1-5 on: finding the root cause, explaining clearly, and keeping you informed.",
+  good:s=>`Dana rated the go-live ${s}. Maya found the root cause, kept Dana involved and handed off with a note that improves the program for everyone.`,
+  bad:s=>`Dana rated the go-live ${s}. Aim for 4.5 or higher: work the issue with the customer, explain the cause, and leave a useful handoff note.`,
+  closeGood:['theo',"That note is gold. I'll flag the checklist change to the enablement team so every new hire learns it."],
+  closeBad:['theo',"I'll need more than that. A handoff note with the root cause saves the next person hours."],
+  nodes:{
+  start:{say:[['dana',"Maya, payroll runs Friday and two of our Toronto bakers aren't in the payroll preview. I'm getting nervous."]],
+    ch:[{t:"Let's look at their employee records together right now. Can you share your screen?",d:.6,next:'records'},
+        {t:"That sounds like a payroll team issue. I'll open a ticket for you.",d:-.6,next:'ticket'},
+        {t:"Don't worry, it'll probably sync before Friday.",d:-1,next:'wait'}]},
+  ticket:{say:[['dana',"A ticket? Friday is two days away. Can't you look now?"],['theo',"(Message to Maya) Stay with her. Go-live issues are ours to own. Check the employee records first."]],
+    ch:[{t:"You're right, Dana. Let's look together now.",d:.2,next:'records'}]},
+  wait:{say:[['dana',"Probably? These people need to get paid."],['theo',"(Message to Maya) Never guess on payroll. Find the cause with her."]],
+    ch:[{t:"I'm sorry, Dana. Let's check their records together right now.",d:.2,next:'records'}]},
+  records:{say:[['maya',"Found it. Both bakers have their work location set to Atlanta, so they were never set up for Canadian payroll."],['dana',"Oh no. Can that be fixed before Friday?"]],
+    ch:[{t:'Walk Dana through updating their location and Canadian tax setup, then rerun the preview together.',d:.9,next:'fixed'},
+        {t:"Fix it yourself quietly and tell her it's sorted.",d:.1,next:'quiet'},
+        {t:'Send her the help article on adding Canadian employees.',d:-.4,next:'article'}]},
+  quiet:{say:[['dana',"Thanks, but what happened? I need to know so it doesn't happen next time."]],
+    ch:[{t:'Explain the root cause and show her where to check work locations.',d:.4,next:'fixed'}]},
+  article:{say:[['dana',"I'll try, but I really need this right before Friday."]],
+    ch:[{t:"Let's do it together instead. I'll walk you through it.",d:.4,next:'fixed'}]},
+  fixed:{say:[['maya',"Both bakers now show in the preview with Canadian tax. Friday's payroll is on track."],['dana',"That's a relief. Thank you for walking me through it."],['theo',"Nice work. I take over the account next week. What do I need to know?"]],
+    ch:[{t:'Write a handoff note: root cause, fix, and a suggestion to add "check every work location" to the go-live checklist.',d:.6,next:'end',best:true},
+        {t:'Message Theo: "All good, no issues."',d:-.3,next:'end'},
+        {t:"Skip the handoff. Theo can read the account history.",d:-.6,next:'end'}]}
+ }},
+ tam:{title:'Quarterly business review with Brightside Bakery',me:'theo',label:'Account health',
+  lede:"Six months after go-live. Theo runs his first solo QBR with Dana, and renewal is four months away. Your choices decide how healthy the account is when the call ends.",
+  goal:"<b>You'll be able to</b> use account data to find what's holding a customer back, agree on a plan, and spot growth early.",
+  hint:'Goes up when Theo starts from the data, solves the real problem and plans ahead with Dana.',
+  prompt:"You are Dana, HR lead at Brightside Bakery (45 employees in Atlanta, Toronto and London). It's our quarterly business review, six months after go-live, and renewal is in four months. Payroll works well, but only 60% of employees enrolled in benefits and managers send every benefits question to you. You're opening a Denver location next quarter with 20 hires, but only mention it if I ask about your plans. Be friendly but a little doubtful about renewing. After 6 exchanges, step out of character and score me 1-5 on: using data, solving the real problem, and planning ahead.",
+  good:s=>`Account health ended at ${s}. Theo started from the data, fixed the real adoption problem and got ahead of Brightside's growth.`,
+  bad:s=>`Account health ended at ${s}. Aim for 4.5 or higher: lead with the account data, solve the adoption problem together and plan for growth.`,
+  closeGood:['theo',"Benefits adoption is a common gap. I'll share it with the enablement team so new TAMs learn to check it before their first QBR."],
+  closeBad:['ripple',"A QBR is about the customer's results, not our features. Try again and start from the account data."],
+  nodes:{
+  start:{say:[['dana',"Thanks for meeting, Theo. Honestly, renewal is in four months and I'm not sure everyone is using the platform. Benefits questions still land on my desk."]],
+    ch:[{t:"Before we talk renewal, can I share what your account data shows and ask what's getting in the way for your team?",d:.6,next:'data'},
+        {t:"Let me show you our product roadmap first. There's a lot coming.",d:-.6,next:'roadmap'},
+        {t:"I can ask about a renewal discount.",d:-.8,next:'discount'}]},
+  roadmap:{say:[['dana',"The roadmap is nice, but it doesn't fix my problem today."]],
+    ch:[{t:"Fair point. Let's start with what's happening in your account.",d:.2,next:'data'}]},
+  discount:{say:[['dana',"Price isn't the issue. My team is doing extra work."]],
+    ch:[{t:"Understood. Let's look at where that extra work comes from.",d:.2,next:'data'}]},
+  data:{say:[['theo',"Payroll is running smoothly in all three countries. Benefits enrollment is at 60%, and most new hires never open the benefits app."],['dana',"That's it. Managers send every benefits question to me because employees don't know where to look."]],
+    ch:[{t:"Let's run a 20-minute benefits session for employees, give managers a one-page job aid, and I'll track enrollment weekly until we reach 90%.",d:.9,next:'plan'},
+        {t:"I'll send you the help center article on benefits enrollment.",d:-.4,next:'article'},
+        {t:"I'll open a support ticket.",d:-.5,next:'ticket'}]},
+  article:{say:[['dana',"I've sent articles before. People don't read them."]],
+    ch:[{t:"Then let's do a live session and a manager job aid, and I'll track enrollment weekly.",d:.4,next:'plan'}]},
+  ticket:{say:[['dana',"Nothing is broken, though. People just don't know how to use it."]],
+    ch:[{t:"You're right. Let's do a live session and a manager job aid, and I'll track enrollment weekly.",d:.4,next:'plan'}]},
+  plan:{say:[['dana',"That would help a lot. Also, we're opening a bakery in Denver next quarter with 20 new hires."]],
+    ch:[{t:"Congratulations! Let's plan Denver now. I'll bring in Implementation for the Colorado payroll setup, and we'll review progress at our next QBR.",d:.6,next:'end',best:true},
+        {t:"Congrats! Let me know when you're ready.",d:-.3,next:'end'},
+        {t:"Great. Let me send you pricing for more add-ons.",d:-.6,next:'end'}]}
+ }}
+};
+let scnMode='impl', csat=3.0, bestMove=false;
+const stars=document.getElementById('stars'), chat=document.getElementById('chat'), choices=document.getElementById('choices');
+function drawCsat(){document.getElementById('csat').textContent=csat.toFixed(1);stars.innerHTML=[1,2,3,4,5].map(n=>`<i class="${csat>=n-0.25?'on':''}"></i>`).join('');}
+function say(who,text){const c=SCN[scnMode]; const d=document.createElement('div');d.className='msg'+(who===c.me?' me':'');d.innerHTML=`${CHARS[who]}<div class="txt"><b>${NAMES[who]}</b>${text}</div>`;chat.appendChild(d);}
+function node(id){
+  const c=SCN[scnMode], n=c.nodes[id];
+  n.say.forEach(s=>say(s[0],s[1]));
+  choices.innerHTML=`<p class="hint" style="margin-bottom:8px">What does ${NAMES[c.me]} do?</p>`+n.ch.map((x,i)=>`<button class="opt" data-i="${i}">${x.t}</button>`).join('');
+  choices.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const x=n.ch[+b.dataset.i]; (x.d>0?SFX.right:SFX.wrong)(); csat=Math.max(1,Math.min(5,csat+x.d)); drawCsat();
+    say(c.me,x.t); if(x.best) bestMove=true;
+    if(x.next==='end') finishScene(); else node(x.next);
+  }));
+}
+function finishScene(){
+  const c=SCN[scnMode], good=csat>=4.5, s=csat.toFixed(1);
+  const close = bestMove ? c.closeGood : c.closeBad; say(close[0],close[1]);
+  choices.innerHTML=`<div class="fb show ${good?'good':'meh'}">${good?c.good(s):c.bad(s)}</div><div class="next" style="justify-content:flex-start"><button class="btn ghost" id="replay">Replay the scenario</button></div>`;
+  document.getElementById('replay').addEventListener('click',startScene);
+  if(good) complete(6);
+}
+function startScene(){
+  const c=SCN[scnMode];
+  document.getElementById('h6').textContent=c.title;
+  document.getElementById('sceneLede').textContent=c.lede;
+  document.getElementById('sceneGoal').innerHTML=c.goal;
+  document.getElementById('meterLabel').textContent=c.label;
+  document.getElementById('meterHint').textContent=c.hint;
+  document.getElementById('prompt').textContent=c.prompt;
+  document.getElementById('switchScene').textContent = scnMode==='impl' ? 'Try the TAM scenario' : 'Try the Implementation scenario';
+  csat=3.0; bestMove=false; chat.innerHTML=''; drawCsat(); node('start');
+}
+document.getElementById('switchScene').addEventListener('click',()=>{ scnMode = scnMode==='impl'?'tam':'impl'; SFX.click(); startScene(); });
+startScene();
+document.getElementById('copyPrompt').addEventListener('click',e=>{
+  const txt=document.getElementById('prompt').textContent;
+  const b=e.currentTarget;
+  const selectIt=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('prompt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Text selected. Press Ctrl+C or Cmd+C to copy';};
+  if(navigator.clipboard && window.isSecureContext){
+    Promise.race([navigator.clipboard.writeText(txt), new Promise((_,rej)=>setTimeout(rej,1200))]).then(()=>{b.textContent='Copied';SFX.click();}, selectIt);
+  } else selectIt();
+  setTimeout(()=>b.textContent='Copy prompt',2500);
+});
+
+/* ---------- module 15: account health and renewal ---------- */
+const ACCTS=[
+  {n:'Brightside Bakery',d:'45 employees',a:'2 of 2',p:'4 of 4',t:'3 (down from 9)',c:'4.7',m:'Dana, engaged',r:'4 months',ans:'Green',why:'Everything is trending up since the QBR plan, and Dana is engaged.'},
+  {n:'Harbor Dental Group',d:'120 employees',a:'1 of 3',p:'2 of 4',t:'6 (steady)',c:'4.2',m:'Engaged',r:'7 months',ans:'Yellow',why:'Not urgent, but low admin activity and only two products in use mean it could slip. Plan an adoption check-in.'},
+  {n:'Northline Logistics',d:'300 employees',a:'0 of 2',p:'3 of 4',t:'19 (up from 7)',c:'3.1',m:'Left the company',r:'60 days',ans:'Red',why:'Tickets are rising, CSAT is low, no admins are active, the main contact left and renewal is close.'}
+];
+const acctRows=document.getElementById('acctRows');
+acctRows.innerHTML=ACCTS.map((x,i)=>`<tr data-i="${i}"><td><b>${x.n}</b><br><span class="hint">${x.d}</span></td><td>${x.a}</td><td>${x.p}</td><td>${x.t}</td><td>${x.c}</td><td>${x.m}</td><td>${x.r}</td>
+  <td><div class="rag" role="radiogroup" aria-label="Rating for ${x.n}">${['Green','Yellow','Red'].map(c=>`<button class="rag-b rag-${c.toLowerCase()}" role="radio" aria-checked="false" data-c="${c}">${c}</button>`).join('')}</div></td></tr>`).join('');
+acctRows.addEventListener('click',e=>{const b=e.target.closest('.rag-b'); if(!b) return; b.parentElement.querySelectorAll('.rag-b').forEach(x=>x.setAttribute('aria-checked',x===b)); SFX.click();});
+let healthRatedOk=false, firstCallOk=false, renewalOk=false;
+function checkAcct(){ if(healthRatedOk&&firstCallOk&&renewalOk) complete(15); }
+document.getElementById('checkHealth').addEventListener('click',()=>{
+  const fb=document.getElementById('healthFb'); let right=0, missing=0; const notes=[];
+  acctRows.querySelectorAll('tr').forEach(tr=>{
+    const x=ACCTS[+tr.dataset.i], sel=tr.querySelector('.rag-b[aria-checked="true"]');
+    if(!sel){missing++; return;}
+    const ok=sel.dataset.c===x.ans; tr.classList.toggle('row-right',ok); tr.classList.toggle('row-wrong',!ok); if(ok) right++; else notes.push(`${x.n}: ${x.why}`);
+  });
+  if(missing){fb.className='fb show meh'; fb.textContent=`Rate all three accounts first. ${missing} left.`; SFX.wrong(); return;}
+  healthRatedOk = right===3; (healthRatedOk?SFX.right:SFX.wrong)();
+  fb.className='fb show '+(healthRatedOk?'good':'meh');
+  fb.textContent = healthRatedOk ? 'All three right. '+ACCTS.map(x=>`${x.n} is ${x.ans}: ${x.why}`).join(' ') : `${right} of 3 right. `+notes.join(' ');
+  checkAcct();
+});
+mcq('q15',{q:'You have one free hour today. Which customer do you call first?',opts:[
+  {t:'Brightside Bakery. It is your strongest relationship, so keep it strong.',ok:false,fb:'Brightside is healthy. Keep the regular cadence and spend this hour where the risk is.'},
+  {t:'Harbor Dental Group. It is the easiest one to fix.',ok:false,fb:'Harbor needs an adoption check-in soon, but it renews in 7 months and nothing is urgent.'},
+  {t:'Northline Logistics. It is red, renews in 60 days and has lost its main contact, so find the new decision maker now.',ok:true,fb:'Right. A red account close to renewal with no main contact is the biggest risk. Find out who decides now.'}
+]},null);
+document.getElementById('q15').addEventListener('click',e=>{const b=e.target.closest('.opt'); if(b && b.classList.contains('right')){firstCallOk=true; checkAcct();}});
+
+const RNODES={
+  start:{say:[['marcus',"Theo, I'll be direct. The HR lead who chose your platform left last month. My team says support is slow, and a competitor offered us a lower price. Why should we renew?"]],
+    ch:[{t:"That's a fair question. Before I make any case, can you tell me what's been hardest for your team since she left?",d:15,next:'listen'},
+        {t:"We're the best platform on the market. Let me walk you through our features.",d:-15,next:'pitch'},
+        {t:"I can match their price today.",d:-20,next:'price'}]},
+  pitch:{say:[['marcus',"I've seen the demo. That's not my question."]],
+    ch:[{t:"Fair enough. What's been hardest for your team?",d:5,next:'listen'}]},
+  price:{say:[['marcus',"Price matters, but if things stay this slow, a discount won't fix it."]],
+    ch:[{t:"Understood. Let's start with what's slowing you down.",d:5,next:'listen'}]},
+  listen:{say:[['marcus',"Nobody here knows the admin side anymore. Payroll changes take days, and we opened 19 tickets this month."]],
+    ch:[{t:"Here's what I'd propose: I'll train two new admins this month, hold a weekly 30-minute call with you until tickets drop under 8, and review your open tickets with our support lead this week.",d:25,next:'plan'},
+        {t:"I'll send you our admin training videos.",d:-10,next:'videos'},
+        {t:"Ticket times are a support issue. I'll pass it along.",d:-15,next:'pass'}]},
+  videos:{say:[['marcus',"We've had videos. We need people who know the system."]],
+    ch:[{t:"You're right. I'll train two admins directly and review your open tickets with support this week.",d:15,next:'plan'}]},
+  pass:{say:[['marcus',"That's what everyone says."]],
+    ch:[{t:"Then I'll own it. I'll train two admins directly and review your open tickets with support this week.",d:10,next:'plan'}]},
+  plan:{say:[['marcus',"That would help. But I still need to show my CEO this is worth the money."]],
+    ch:[{t:"Let's agree on three measures for the next 60 days: tickets under 8 a month, payroll changes done the same day, and both admins trained. I'll send you a one-page summary to share with your CEO before the renewal decision.",d:25,next:'end',best:true},
+        {t:"I'll send you our ROI calculator.",d:-5,next:'end'},
+        {t:"Let's sign now and figure out the rest later.",d:-20,next:'end'}]}
+};
+let conf=40, rBest=false;
+const chat2=document.getElementById('chat2'), choices2=document.getElementById('choices2');
+function drawConf(){document.getElementById('conf').textContent=conf+'%'; document.getElementById('confFill').style.width=conf+'%';}
+function say2(who,text){const d=document.createElement('div');d.className='msg'+(who==='theo'?' me':'');d.innerHTML=`${CHARS[who]}<div class="txt"><b>${NAMES[who]}</b>${text}</div>`;chat2.appendChild(d);}
+function rnode(id){
+  const n=RNODES[id]; n.say.forEach(x=>say2(x[0],x[1]));
+  choices2.innerHTML='<p class="hint" style="margin-bottom:8px">What does Theo say?</p>'+n.ch.map((c,i)=>`<button class="opt" data-i="${i}">${c.t}</button>`).join('');
+  choices2.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const c=n.ch[+b.dataset.i]; (c.d>0?SFX.right:SFX.wrong)(); conf=Math.max(0,Math.min(100,conf+c.d)); drawConf();
+    say2('theo',c.t); if(c.best) rBest=true;
+    if(c.next==='end') endRenewal(); else rnode(c.next);
+  }));
+}
+function endRenewal(){
+  const good=conf>=80;
+  say2(good?'marcus':'marcus', good ? "That's something I can take to my CEO. Let's talk again in 30 days." : "I'll think about it. I'm not convinced yet.");
+  if(rBest) say2('theo',"I'll also flag \u201cmain contact left\u201d as an early warning sign, so new TAMs learn to catch it before renewal.");
+  choices2.innerHTML=`<div class="fb show ${good?'good':'meh'}">${good?`Renewal confidence ended at ${conf}%. Theo listened first, fixed the real problem and gave Marcus proof he can share.`:`Renewal confidence ended at ${conf}%. Aim for 80% or higher: listen before pitching, fix the real problem and agree on proof the COO can share.`}</div><div class="next" style="justify-content:flex-start"><button class="btn ghost" id="replay2">Replay the conversation</button></div>`;
+  document.getElementById('replay2').addEventListener('click',startRenewal);
+  if(good){renewalOk=true; checkAcct();}
+}
+function startRenewal(){conf=40; rBest=false; chat2.innerHTML=''; drawConf(); rnode('start');}
+startRenewal();
+document.getElementById('copyPrompt2').addEventListener('click',e=>{
+  const txt=document.getElementById('prompt2').textContent, b=e.currentTarget;
+  const selectIt=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('prompt2'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Text selected. Press Ctrl+C or Cmd+C to copy';};
+  if(navigator.clipboard && window.isSecureContext){
+    Promise.race([navigator.clipboard.writeText(txt), new Promise((_,rej)=>setTimeout(rej,1200))]).then(()=>{b.textContent='Copied';SFX.click();}, selectIt);
+  } else selectIt();
+  setTimeout(()=>b.textContent='Copy prompt',2500);
+});
+
+/* ---------- module 7 ---------- */
+mcq('q7',{q:'Arjun, a strong payroll SME in Bengaluru, scores 78% on his solo delivery. What happens next?',opts:[
+  {t:'Certify him anyway. He knows payroll better than anyone.',ok:false,fb:"Knowing the product isn't the same as teaching it. The rubric keeps sessions consistent in every office."},
+  {t:'Share his rubric scores, coach him on the lowest areas, and schedule another solo delivery within two weeks.',ok:true,fb:'Right. Specific feedback and a quick retry keep a strong SME in the pipeline without lowering the bar.'},
+  {t:'Remove him from the trainer program.',ok:false,fb:'78% is close. Coaching is faster and cheaper than finding a new trainer.'}
+]},7);
+
+/* ---------- final assessment ---------- */
+const EXAM_CORE=[
+ {q:"It's day 45. Which onboarding stage should a new hire be in?",o:['Learn','Shadow','Own'],a:1,why:'Days 31–60 are the Shadow stage.'},
+ {q:'Which implementation phase comes right before go-live?',o:['Configuration','Test payroll run','Handoff to TAM'],a:1,why:'The test payroll run catches pay errors before real paychecks go out.'},
+ {q:'"Can new hires get Slack automatically on day one?" Which product area answers this?',o:['Payroll','Benefits','IT','Finance'],a:2,why:'App access is set up by IT from the employee record.'},
+ {q:'Which is the best way to explain an enrollment window to a customer?',o:['The qualifying-event-driven eligibility period governed by plan rules.','The set time when employees can pick or change health plans. Outside it, they can only change after a big life event.','When the benefits page is open.'],a:1,why:'Plain words and one example. The customer can act on it.'},
+ {q:'A new feature launches in 3 weeks. What do you do first?',o:['Wait for support tickets to show what confuses people.','Get beta access through Product Operations and decide which onboarding materials need to change.','Rebuild the whole onboarding program.'],a:1,why:'Assess the impact early so materials are ready before customers see the feature.'},
+ {q:'Global payroll has 9 pages and 57 searches a month that find nothing. What is this mainly?',o:['An ownership problem','A content coverage gap','A sign nobody needs global payroll content'],a:1,why:'People are looking and finding nothing, so content is missing.'},
+ {q:'One new-hire group is behind on 3 metrics, and learners say live sessions run at 10:30 pm their time. What is the best fix?',o:['Add more slides to the module.','Run sessions at local times, add hands-on practice and certify a local trainer.','Make onboarding longer for everyone.'],a:1,why:'The fix matches the cause shown in the data and the feedback.'},
+ {q:'An SME scores 78% on their solo training delivery. What happens next?',o:['Certify them anyway.','Share the rubric scores, coach the lowest areas and schedule another delivery.','Remove them from the program.'],a:1,why:'Specific coaching and a quick retry keep the bar at 85%.'}
+];
+const EXAM_TRACK={
+ impl:[
+  {q:'Two employees are missing from the payroll preview two days before payroll. What do you do first?',o:['Open a ticket for the payroll team.','Check their work location and tax setup with the customer, on screen.','Wait for the data to sync.'],a:1,why:'Most missing-employee issues come from a wrong work location. Work it with the customer.'},
+  {q:'What must a TAM handoff note include?',o:["Only the customer's contact details.",'Root causes, fixes, open items, customer goals and suggested improvements.','A summary of the kickoff call.'],a:1,why:'The TAM should never need to re-ask the customer.'}
+ ],
+ tam:[
+  {q:'At a QBR, benefits enrollment is 60% and HR is answering every benefits question. What is the best next step?',o:['Send the help article.','Ask what is getting in the way, then run an employee session, give managers a job aid and track enrollment weekly.','Offer a renewal discount.'],a:1,why:'Solve the adoption problem with the customer and measure it.'},
+  {q:'The customer mentions a new location opening next quarter. What do you do?',o:['Wait until they bring it up again.','Plan the rollout now with Implementation and set goals for the next QBR.','Send pricing for add-ons.'],a:1,why:'Getting ahead of growth protects the customer experience and the renewal.'}
+ ]
+};
+let examQs=[];
+function buildExam(){
+  examQs=[...EXAM_CORE, ...EXAM_TRACK[track]];
+  const f=document.getElementById('exam');
+  f.innerHTML=examQs.map((q,i)=>`<fieldset class="xq" data-i="${i}"><legend><span class="xn">${i+1}</span>${q.q}</legend>${q.o.map((o,k)=>`<label class="check"><input type="radio" name="x${i}" value="${k}"><span>${o}</span></label>`).join('')}<p class="xwhy" hidden></p></fieldset>`).join('');
+  document.getElementById('examFb').className='fb';
+  document.getElementById('submitExam').hidden=false; document.getElementById('retakeExam').hidden=true;
+}
+document.getElementById('submitExam').addEventListener('click',()=>{
+  const fb=document.getElementById('examFb');
+  const ans=examQs.map((q,i)=>{const c=document.querySelector(`#exam input[name="x${i}"]:checked`); return c?+c.value:null;});
+  const left=ans.filter(a=>a===null).length;
+  if(left){ fb.className='fb show meh'; fb.textContent=`Answer all 10 questions first. ${left} left.`; SFX.wrong(); return; }
+  let score=0;
+  examQs.forEach((q,i)=>{
+    const fs=document.querySelector(`#exam .xq[data-i="${i}"]`), ok=ans[i]===q.a; if(ok) score++;
+    fs.classList.toggle('right',ok); fs.classList.toggle('wrong',!ok);
+    fs.querySelectorAll('input').forEach(inp=>inp.disabled=true);
+    const w=fs.querySelector('.xwhy'); w.hidden=false; w.textContent=(ok?'Correct. ':`Not quite. The answer is "${q.o[q.a]}". `)+q.why;
+  });
+  const pct=score*10, pass=pct>=80;
+  (pass?SFX.right:SFX.wrong)();
+  fb.className='fb show '+(pass?'good':'meh');
+  fb.textContent = pass ? `You scored ${pct}%. You passed, and your certificate is unlocked on the Results page.` : `You scored ${pct}%. You need 80% to pass. Review the explanations, then try again.`;
+  document.getElementById('submitExam').hidden=true; document.getElementById('retakeExam').hidden=false;
+  if(pass) complete(12);
+});
+document.getElementById('retakeExam').addEventListener('click',buildExam);
+
+/* ---------- daily schedule ---------- */
+const DAYS=[
+ {tam:"Same sessions today. Your onboarding buddy is a senior TAM.",tab:'Mon, Jan 4',day:1,title:'Welcome to CX',greet:"☀️ Happy Monday and welcome to Ripple Ready, Cohort 1! We're so glad you're here.",
+  q:"What's your favorite season of the year, and what do you love doing in it?",
+  items:[
+   ['8:45 – 9:00 am','Log in and check your setup','Self-paced','Laptop, Slack, Zoom and Confluence open. Stuck? Reply in this thread.'],
+   ['9:00 – 9:45 am','Welcome to Client Experience','Naya Roquemore, Program Manager, CX Enablement · Zoom','Your 90-day plan, how Ripple Ready works, and how we measure progress.'],
+   ['10:00 – 11:30 am','Systems and sandbox setup','IT Onboarding team · Zoom','Sandbox access and your practice customer, Brightside Bakery.'],
+   ['11:30 am – 12:30 pm','Ripple Ready Module 1: The onboarding map','Self-paced','Earn your Map Maker badge.'],
+   ['12:30 – 1:15 pm','Lunch 🍽️','',''],
+   ['1:15 – 2:15 pm','Meet your onboarding buddy','Your TAM buddy · 1:1 Zoom','Set up a weekly check-in time.'],
+   ['2:15 – 3:30 pm','Module 2: Explain it like a customer + live Q&A','Jordan Lee, Implementation Manager · Zoom','Payroll, Benefits, IT and Finance in plain words.'],
+   ['3:30 – 4:00 pm','Day 1 knowledge check and pulse survey','Self-paced','5 questions plus a 2-minute survey.']
+  ]},
+ {tam:"Swap the sandbox lab for \u201cHow TAMs read account health\u201d with Theo Grant at 11:00 am.",tab:'Tue, Jan 5',day:2,title:'Payroll and benefits',greet:"☀️ Good morning, Cohort 1! Day 2 is all about payroll and benefits.",
+  q:"What's one app you couldn't do your job without?",
+  items:[
+   ['9:00 – 9:15 am','Daily stand-up','Naya Roquemore · Zoom',"Yesterday's wins and today's questions."],
+   ['9:15 – 10:45 am','Payroll fundamentals: live demo','Jordan Lee, Implementation Manager · Zoom','Running payroll from employee record to submission.'],
+   ['11:00 am – 12:00 pm','Sandbox lab: add 3 Brightside employees','Self-paced','Include one in Toronto. Check the tax setup.'],
+   ['12:00 – 12:45 pm','Lunch 🍽️','',''],
+   ['12:45 – 1:45 pm','Benefits enrollment walkthrough','Benefits SME · Zoom','Enrollment windows, life events and the questions customers ask most.'],
+   ['2:00 – 3:00 pm','Ripple Ready Module 3: Release Radar','Self-paced','How product launches change what you teach customers.'],
+   ['3:00 – 3:45 pm','Recorded go-live review','Your TAM buddy · Zoom','Watch a real go-live call and note 3 things that went well.'],
+   ['3:45 – 4:00 pm','Pulse survey','Self-paced','2 minutes.']
+  ]},
+ {tam:"Same sessions. Your peer practice uses customer growth questions.",tab:'Wed, Jan 6',day:3,title:'IT, finance and knowledge base',greet:"☀️ Happy Wednesday, Cohort 1! You're halfway through Week 1.",
+  q:"What's the best onboarding you've ever had, at any job, and what made it great?",
+  items:[
+   ['9:00 – 9:15 am','Daily stand-up','Naya Roquemore · Zoom',''],
+   ['9:15 – 10:30 am','IT: devices and app access demo','IT SME · Zoom','Laptop shipping, app accounts and what happens when someone leaves.'],
+   ['10:45 – 11:45 am','Confluence tour + Module 4: Content Detective','Naya Roquemore · Zoom','Where to find answers and how to flag outdated pages.'],
+   ['11:45 am – 12:30 pm','Lunch 🍽️','',''],
+   ['12:30 – 1:30 pm','Finance: corporate cards and expenses','Finance SME · Zoom','Card limits, approvals and expense policies.'],
+   ['1:45 – 3:00 pm','Peer practice: explain it in 60 seconds','Breakout pairs · Zoom','Explain one feature to your partner as if they were the customer.'],
+   ['3:00 – 3:30 pm','Buddy check-in','Your TAM buddy · 1:1','Bring your top question.'],
+   ['3:30 – 3:45 pm','Pulse survey','Self-paced','2 minutes.']
+  ]},
+ {tam:"In Module 6, take the QBR scenario instead of go-live day. Then finish Module 8, Account health and renewal.",tab:'Thu, Jan 7',day:4,title:'Global payroll and go-live practice',greet:"☀️ Good morning, Cohort 1! Today you practice the hard stuff, in a safe place.",
+  q:"If you could teach a class on anything outside of work, what would it be?",
+  items:[
+   ['9:00 – 9:15 am','Daily stand-up','Naya Roquemore · Zoom',''],
+   ['9:15 – 10:45 am','Global payroll lab: Toronto and London','Jordan Lee, Implementation Manager · Zoom','Hands-on practice with multi-country employees in the sandbox.'],
+   ['11:00 am – 12:00 pm','Ripple Ready Module 5: Mission Control','Self-paced','How we measure onboarding, and why your feedback matters.'],
+   ['12:00 – 12:45 pm','Lunch 🍽️','',''],
+   ['12:45 – 2:00 pm','Module 6: Go-live day + AI role-play practice','Self-paced, then pairs','Aim for a 4.5 CSAT with Dana.'],
+   ['2:15 – 3:15 pm','Go-live SOP walkthrough','Naya Roquemore · Zoom','Every step of the go-live and handoff SOP, with real examples.'],
+   ['3:15 – 3:45 pm','Buddy check-in','Your TAM buddy · 1:1',''],
+   ['3:45 – 4:00 pm','Pulse survey','Self-paced','2 minutes.']
+  ]},
+ {tam:"Your mock demo is a 10-minute practice QBR with \u201cDana.\u201d",tab:'Fri, Jan 8',day:5,title:'Week 1 checkpoint',greet:"☀️ Happy Friday, Cohort 1! Today is your Week 1 checkpoint. You've got this.",
+  q:"What's one thing you learned this week that surprised you?",
+  items:[
+   ['9:00 – 9:15 am','Daily stand-up','Naya Roquemore · Zoom',''],
+   ['9:15 – 11:00 am','Mock customer demo','Implementation managers · Zoom','10-minute demo for "Dana," scored on the rubric. Times are in your calendar invite.'],
+   ['11:00 am – 12:00 pm','Ripple Ready Module 7: Train-the-Trainer','Self-paced','See how our SME trainers are certified.'],
+   ['12:00 – 12:45 pm','Lunch 🍽️','',''],
+   ['12:45 – 1:45 pm','Week 1 retro','Naya Roquemore · Zoom','What worked, what didn’t, what to change for Cohort 2.'],
+   ['2:00 – 2:30 pm','1:1 with your manager','Your manager · Zoom','Review your Week 1 results and goals for Week 2.'],
+   ['2:30 – 3:00 pm','Virtual coffee ☕','Whole cohort · Zoom','No agenda. Celebrate Week 1.'],
+   ['3:00 – 3:15 pm','Week 1 survey','Self-paced','5 minutes. This shapes next week.']
+  ]}
+];
+const RES=['Go-live and handoff SOP','Ripple Ready program','Contact and escalation guide','Sandbox login guide'];
+const tabs=document.getElementById('dayTabs'), slack=document.getElementById('slack');
+let dayIdx=0;
+tabs.innerHTML=DAYS.map((d,i)=>`<button role="tab" aria-selected="${i===0}" data-d="${i}">${d.tab}</button>`).join('');
+function renderDay(i){
+  dayIdx=i; const d=DAYS[i];
+  tabs.querySelectorAll('button').forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1;});
+  slack.innerHTML=`<div class="slack-bar"># cx-onboarding-cohort-1 <span>${d.tab}, 7:45 AM ET</span></div>
+  <div class="slack-msg"><div class="slack-av" aria-hidden="true">NR</div><div>
+    <div class="slack-who"><b>Naya Roquemore</b><span>Program Manager, CX Enablement · 7:45 AM</span></div>
+    <div class="slack-body">
+      <p><b>📌 Ripple Ready Cohort 1 | Day ${d.day}: ${d.title}</b></p>
+      <p>${d.greet}</p>
+      <ul>
+        <li>Review today's agenda below and bookmark the resources at the bottom.</li>
+        <li>Turn on calendar notifications so you get a reminder 15 minutes before each session. All Zoom links are in your invites.</li>
+        <li>Cameras on for live sessions when you can, and post questions in this thread. No question is too small.</li>
+      </ul>
+      <div class="qotd"><b>💬 Question of the day:</b> ${d.q} Reply in the thread so we can get to know each other.</div>
+      <p><b>🗓️ Today's agenda</b> <span class="hint">(times in ET. London and Bengaluru cohorts get their own post.)</span></p>
+      <ul class="agenda">${d.items.map(it=>`<li><time>${it[0]}</time><div><b>${it[1]}</b>${it[2]?`<small>${it[2]}</small>`:''}${it[3]?`<small>${it[3]}</small>`:''}</div></li>`).join('')}</ul>
+      <p><b>📚 Resources to bookmark</b></p>
+      <ul>${RES.map(r=>`<li><span class="link">${r}</span></li>`).join('')}</ul>
+      <p class="tam-note"><b>TAM cohort:</b> ${d.tam}</p>
+      <p>✅ <b>Before you log off:</b> finish the pulse survey and post one win from today in the thread.</p>
+    </div>
+    <div class="reacts" aria-hidden="true"><span>👋 12</span><span>🙌 9</span><span>☀️ 6</span></div>
+  </div></div>`;
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('button[data-d]'); if(b){SFX.click();renderDay(+b.dataset.d);}});
+tabs.addEventListener('keydown',e=>{ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ const n=(dayIdx+(e.key==='ArrowRight'?1:-1)+DAYS.length)%DAYS.length; renderDay(n); tabs.querySelectorAll('button')[n].focus(); }});
+renderDay(0);
+function slackText(d){
+  return `:pushpin: *Ripple Ready Cohort 1 | Day ${d.day}: ${d.title}* (${d.tab})\n\n${d.greet}\n\n`+
+  `• Review today's agenda below and bookmark the resources at the bottom.\n• Turn on calendar notifications so you get a reminder 15 minutes before each session. All Zoom links are in your invites.\n• Cameras on for live sessions when you can, and post questions in this thread. No question is too small.\n\n`+
+  `:speech_balloon: *Question of the day:* ${d.q} Reply in the thread so we can get to know each other.\n\n`+
+  `:spiral_calendar_pad: *Today's agenda* (times in ET)\n`+d.items.map(it=>`*${it[0]}* | ${it[1]}${it[2]?` | ${it[2]}`:''}${it[3]?`\n      ${it[3]}`:''}`).join('\n')+
+  `\n\n:books: *Resources to bookmark*\n`+RES.map(r=>`• ${r}: [link]`).join('\n')+
+  `\n\n:busts_in_silhouette: *TAM cohort:* ${d.tam}`+
+  `\n\n:white_check_mark: *Before you log off:* finish the pulse survey and post one win from today in the thread.`;
+}
+document.getElementById('copySlack').addEventListener('click',()=>{
+  const txt=slackText(DAYS[dayIdx]), note=document.getElementById('copyNote');
+  const fallback=()=>{ const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); let ok=false; try{ok=document.execCommand('copy');}catch(e){} ta.remove(); note.textContent= ok?'Copied. Paste it into Slack.':'Copy was blocked by the browser. Select the post and copy it by hand.'; };
+  if(navigator.clipboard && window.isSecureContext){
+    Promise.race([navigator.clipboard.writeText(txt), new Promise((_,r)=>setTimeout(r,1200))]).then(()=>{note.textContent='Copied. Paste it into Slack.';SFX.click();},fallback);
+  } else fallback();
+  setTimeout(()=>note.textContent='',4000);
+});
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-print]'); if(!b) return; document.body.classList.add('print-doc'); window.print(); setTimeout(()=>document.body.classList.remove('print-doc'),500); });
+
+/* ---------- finish ---------- */
+document.getElementById('who').addEventListener('input',e=>{learnerName=e.target.value.trim(); document.getElementById('certName').textContent=learnerName||'Your name'; store.set();});
+document.getElementById('restart').addEventListener('click',()=>{store.clear(); location.reload();});
+
+/* ---------- track ---------- */
+function setTrack(t,quiet){
+  track=t;
+  document.querySelectorAll('.track-card').forEach(b=>b.setAttribute('aria-pressed',b.dataset.track===t));
+  document.getElementById('navTitle').textContent = t==='tam' ? "Theo's first 90 days" : "Maya's first 90 days";
+  document.getElementById('h1').textContent = 'The onboarding map';
+  showStage(currentStage);
+  scnMode=t; startScene();
+  buildExam();
+  renderBadges(); store.set();
+  if(!quiet) SFX.click();
+}
+document.querySelectorAll('.track-card').forEach(b=>b.addEventListener('click',()=>setTrack(b.dataset.track)));
+
+/* ---------- restore saved progress ---------- */
+const saved=store.get();
+if(saved){
+  if(saved.track==='tam'||saved.track==='impl') track=saved.track;
+  (saved.done||[]).forEach(id=>{ if(MODS[id] && MODS[id].badge) done.add(+id); });
+  if(saved.name){ learnerName=saved.name; document.getElementById('who').value=saved.name; document.getElementById('certName').textContent=saved.name; }
+}
+setTrack(track,true);
+updateProgress();
+renderBadges();
+go(0,true);
+</script>
+</body>
+</html>
